@@ -590,8 +590,8 @@ const store={get(k){try{return localStorage.getItem(k)??sessionStorage.getItem(k
 // ======================= GitHub =======================
 let TOKEN=store.get("ih_token");
 async function gh(path,opt={}){
- const r=await fetch("https://api.github.com"+path,{...opt,headers:{"Authorization":"Bearer "+TOKEN,"Accept":opt.accept||"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
- if(!r.ok){const e=new Error("GitHub "+r.status);e.status=r.status;try{e.body=await r.text()}catch(_){}throw e}
+ const r=await fetch("https://api.github.com"+path,{...opt,cache:"no-store",headers:{"Authorization":"Bearer "+TOKEN,"Accept":opt.accept||"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
+ if(!r.ok){let b="";try{b=await r.text()}catch(_){}let m="";try{m=JSON.parse(b).message||""}catch(_){}const e=new Error("GitHub "+r.status+(m?" ("+m+")":""));e.status=r.status;e.body=b;throw e}
  return opt.raw?r.text():r.status===204?null:r.json();
 }
 const repoPath=p=>`/repos/${REPO.owner}/${REPO.repo}${p}`;
@@ -616,7 +616,7 @@ async function gravar(chaves,mutar,msg){
   const tree=await gh(repoPath("/git/trees"),{method:"POST",body:JSON.stringify({base_tree:base,tree:chaves.map(k=>({path:ARQ[k],mode:"100644",type:"blob",content:JSON.stringify(atual[k],null,1)+"\n"}))})});
   const c=await gh(repoPath("/git/commits"),{method:"POST",body:JSON.stringify({message:"Painel: "+msg,tree:tree.sha,parents:[sha]})});
   try{await gh(repoPath(`/git/refs/heads/${REPO.branch}`),{method:"PATCH",body:JSON.stringify({sha:c.sha,force:false})});Object.assign(D,atual);D.sha=c.sha;return ret}
-  catch(e){if(e.status!==422||tent===2)throw e}
+  catch(e){if((e.status!==422&&e.status!==409)||tent===2)throw e;await new Promise(r=>setTimeout(r,600*(tent+1)))}
  }
 }
 
