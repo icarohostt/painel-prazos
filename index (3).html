@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Icaro Hostt – Advocacia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2280%20120%201800%201640%22%3E%3Crect%20x%3D%2280%22%20y%3D%22120%22%20width%3D%221800%22%20height%3D%221640%22%20rx%3D%22300%22%20fill%3D%22%23fdfdfc%22/%3E%3Cpath%20d%3D%22M164%20197H632A273%20273%200%200%201%20905%20470V1690M437%20938V1690M905%201130A292%20292%200%200%201%201490%201130V1445A233%20233%200%200%200%201723%201678H1802%22%20fill%3D%22none%22%20stroke%3D%22%232F3E35%22%20stroke-width%3D%2266%22/%3E%3Ccircle%20cx%3D%22437%22%20cy%3D%22665%22%20r%3D%2266%22%20fill%3D%22%238A6646%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#2F3E35; --brand-dot:#8A6646;
+  --bg:#f5f6f8; --surface:#fff; --surface-2:#f0f2f5; --border:#e2e5ea; --border-strong:#cfd4dc;
+  --text:#14171c; --muted:#5f6673; --accent:#1d4ed8; --accent-soft:#e8eefc; --on-accent:#fff;
+  --red:#b42318; --red-soft:#fdeceb; --amber:#9a5b00; --amber-soft:#fff3dc;
+  --green:#157347; --green-soft:#e3f4ea; --gray-soft:#eceef2; --hol:#f1edf9; --hol-text:#5d4596;
+  --focus:0 0 0 3px rgba(29,78,216,.35); --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);
+  --shadow-lg:0 12px 32px rgba(16,24,40,.18);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --brand:#d5ddd7; --brand-dot:#b88a62; --bg:#0e1014; --surface:#161920; --surface-2:#1d2129; --border:#2a2f39; --border-strong:#3a404c;
+  --text:#e9ebef; --muted:#a1a8b5; --accent:#86a5ff; --accent-soft:#1c2542; --on-accent:#0e1014;
+  --red:#ff8a80; --red-soft:#3b1c1c; --amber:#ffbf5e; --amber-soft:#382a12;
+  --green:#6ad6a0; --green-soft:#15301f; --gray-soft:#232833; --hol:#262040; --hol-text:#bfaaf0;
+  --focus:0 0 0 3px rgba(134,165,255,.45); --shadow:none; --shadow-lg:0 12px 32px rgba(0,0,0,.5);}}
+:root[data-theme="dark"]{
+  --brand:#d5ddd7; --brand-dot:#b88a62; --bg:#0e1014; --surface:#161920; --surface-2:#1d2129; --border:#2a2f39; --border-strong:#3a404c;
+  --text:#e9ebef; --muted:#a1a8b5; --accent:#86a5ff; --accent-soft:#1c2542; --on-accent:#0e1014;
+  --red:#ff8a80; --red-soft:#3b1c1c; --amber:#ffbf5e; --amber-soft:#382a12;
+  --green:#6ad6a0; --green-soft:#15301f; --gray-soft:#232833; --hol:#262040; --hol-text:#bfaaf0;
+  --focus:0 0 0 3px rgba(134,165,255,.45); --shadow:none; --shadow-lg:0 12px 32px rgba(0,0,0,.5);}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* layout */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font-weight:700;display:flex;gap:10px;align-items:center;margin:0 8px 18px}
+.brand .logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.navb{display:flex;gap:10px;align-items:center;width:100%;min-height:42px;border:0;background:none;color:var(--muted);padding:0 12px;border-radius:9px;cursor:pointer;text-align:left;font-weight:500}
+.navb:hover{background:var(--surface-2);color:var(--text)}
+.navb[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.navb .count{margin-left:auto;background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:10px;padding:0 7px;line-height:20px}
+aside .spacer{flex:1}
+.mark{width:34px;height:34px;color:var(--brand);flex:none}
+.mark.mob{display:none;width:28px;height:28px}
+.search{min-width:0}
+.brand{gap:12px!important;margin:2px 8px 22px!important}
+.bname{display:grid;line-height:1.15}.bname b{font-size:15px;letter-spacing:.01em;color:var(--brand)}.bname span{font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+.signature{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--muted);font-size:12px;padding:24px 0 8px;letter-spacing:.06em}
+.signature .mark{width:16px;height:16px;opacity:.7}
+.status{font-size:13px;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.status .ok{display:flex;gap:6px;align-items:center;color:var(--green);font-weight:600}
+
+main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:4;display:flex;gap:10px;align-items:center;padding:12px 28px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.search{flex:1;max-width:560px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0 12px;min-height:42px;color:var(--muted)}
+.search input{border:0;background:none;outline:none;flex:1;min-width:0;color:var(--text)}
+kbd{font:600 11px Inter,sans-serif;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--muted)}
+.topbar .grow{flex:1}
+.content{padding:24px 28px 48px;max-width:1280px;width:100%}
+
+.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px;border:1px solid var(--border-strong);background:var(--surface);padding:0 14px;border-radius:10px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.success{background:var(--green);border-color:var(--green);color:#fff}
+.btn.ghost{border-color:transparent;background:none}
+.btn.sm{min-height:34px;padding:0 10px;font-size:13.5px}
+.iconbtn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--border);background:var(--surface);border-radius:10px;cursor:pointer;color:var(--muted)}
+.iconbtn:hover{color:var(--text)}
+
+h1{font-size:22px;line-height:1.25;margin:0}
+.lede{color:var(--muted);margin:4px 0 0}
+.pagehead{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.pagehead .grow{flex:1}
+
+/* filtros = resumo */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;font-weight:600;color:var(--muted)}
+.chip b{font-size:16px;color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.chip[aria-pressed="true"] b{color:var(--bg)}
+.chip.danger b{color:var(--red)}
+.chip.danger[aria-pressed="true"] b{color:var(--bg)}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+.sec{margin-bottom:22px}
+.sechead{display:flex;align-items:center;gap:8px;margin:0 0 8px 2px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.sechead .n{background:var(--gray-soft);border-radius:10px;padding:0 7px;font-size:12px}
+.sechead.red{color:var(--red)} .sechead.amber{color:var(--amber)}
+
+/* item de prazo */
+.item{display:grid;grid-template-columns:4px 72px minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:14px 16px 14px 0;border-bottom:1px solid var(--border);cursor:pointer;position:relative}
+.item:last-child{border-bottom:0}
+.item:hover{background:var(--surface-2)}
+.item:first-child{border-radius:14px 14px 0 0}.item:last-child{border-radius:0 0 14px 14px}.item:only-child{border-radius:14px}
+.item .bar{align-self:stretch;border-radius:0 3px 3px 0;background:transparent}
+.item.red .bar{background:var(--red)} .item.amber .bar{background:var(--amber)}
+.when{line-height:1.2}
+.when .dd{font-size:20px;font-weight:700}
+.when .wd{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:600}
+.who{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.what{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{color:var(--muted);font-size:13px;display:flex;gap:2px 12px;align-items:center;flex-wrap:wrap}
+.copy{border:0;background:none;color:var(--muted);cursor:pointer;padding:2px 4px;border-radius:6px;display:inline-flex;gap:4px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.copy:hover{color:var(--accent);background:var(--accent-soft)}
+.copy svg{width:14px;height:14px}
+.right{display:flex;gap:8px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag svg{width:14px;height:14px}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.tag.blue{background:var(--accent-soft);color:var(--accent)}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.tag.gray{background:var(--gray-soft);color:var(--muted)}
+.tag.warn{background:none;color:var(--amber);padding:0}
+.done-btn{opacity:0;transition:opacity .15s}
+.item:hover .done-btn,.item:focus-within .done-btn{opacity:1}
+
+.side .card{padding:4px 0;margin-bottom:16px}
+.side h2{font-size:14px;margin:0;padding:12px 16px 6px}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{padding:10px 16px;border-top:1px solid var(--border);font-size:14px}
+.feed li:first-child{border-top:0}
+.feed .d{color:var(--muted);font-size:12.5px;font-weight:600}
+.note{font-size:12.5px;color:var(--muted);padding:12px 16px;display:flex;gap:8px}
+.note svg{width:16px;height:16px;margin-top:1px}
+
+/* calendário */
+.calbar{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.calbar h2{font-size:17px;margin:0 6px;min-width:170px}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:0 14px;min-height:38px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal .dow{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700;padding:8px 10px;border-bottom:1px solid var(--border)}
+.cal .c{min-height:110px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:6px 8px;text-align:left;background:var(--surface);border-top:0;border-left:0;font:inherit;display:flex;flex-direction:column;gap:3px}
+.cal .c:nth-child(7n){border-right:0}
+.cal .c.out{color:var(--muted)} .cal .c.out .n{opacity:.5}
+.cal .c.we{background:var(--surface-2)}
+.cal .c.hol{background:repeating-linear-gradient(135deg,var(--hol) 0 8px,transparent 8px 14px),var(--surface)}
+.cal .c[aria-selected="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+.cal .n{font-size:13px;font-weight:700}
+.cal .today .n{background:var(--accent);color:var(--on-accent);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.cal .hl{font-size:11px;color:var(--hol-text);font-weight:600}
+.ev{display:block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid}
+.ev.red{background:var(--red-soft);color:var(--red)} .ev.amber{background:var(--amber-soft);color:var(--amber)} .ev.blue{background:var(--accent-soft);color:var(--accent)} .ev.green{background:var(--green-soft);color:var(--green);text-decoration:line-through}
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--border)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.agenda .day{padding:10px 16px;border-top:1px solid var(--border)}
+.agenda .day:first-child{border-top:0}
+.agenda .dh{font-weight:700;font-size:13.5px;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.agenda .dh .wk{color:var(--muted);font-weight:600}
+.band{margin:0;padding:10px 16px;background:repeating-linear-gradient(135deg,var(--hol) 0 8px,transparent 8px 14px);color:var(--hol-text);font-weight:600;font-size:13.5px;border-top:1px solid var(--border)}
+
+/* tabela */
+.toolbar{display:flex;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap;align-items:center}
+select,input[type=text],input[type=date],input[type=number],textarea{background:var(--surface);border:1px solid var(--border-strong);border-radius:10px;padding:0 12px;min-height:42px}
+textarea{padding:10px 12px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0;background:var(--surface)}
+th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+tbody tr{cursor:pointer} tbody tr:hover{background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+
+/* formulário */
+.formgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+fieldset{border:0;margin:0;padding:18px 20px;border-bottom:1px solid var(--border)}
+fieldset:last-child{border-bottom:0}
+legend{font-weight:700;padding:0;margin-bottom:12px;display:flex;gap:8px;align-items:center}
+legend .step{width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;display:grid;place-items:center}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f:last-child{margin-bottom:0}
+.f label{font-size:13.5px;font-weight:600}
+.f .hint{font-size:12.5px;color:var(--muted)}
+.f .ok{font-size:12.5px;color:var(--green);display:flex;gap:6px;align-items:center;font-weight:600}
+.f .ok svg{width:14px;height:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.preset{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;font-weight:600;font-size:13.5px}
+.preset[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.toggle{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.toggle input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.resultcard{position:sticky;top:84px}
+.result{padding:18px 20px;border-bottom:1px solid var(--border)}
+.result .lbl{font-size:13px;color:var(--muted);font-weight:600}
+.result .big{font-size:28px;font-weight:700;line-height:1.2;margin:2px 0}
+.steps{list-style:none;margin:0;padding:14px 20px;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:start;font-size:14px}
+.steps .dot{width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--accent)}
+.steps .dot.x{background:var(--hol-text)} .steps .dot.end{background:var(--red)}
+.steps .sub{color:var(--muted);font-size:12.5px}
+.formactions{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--border)}
+
+/* gaveta de detalhe */
+.scrim{position:fixed;inset:0;background:rgba(10,12,16,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--surface);box-shadow:var(--shadow-lg);transform:translateX(100%);transition:transform .22s ease;z-index:21;display:flex;flex-direction:column}
+body.det-open .scrim{opacity:1;pointer-events:auto}
+body.det-open .drawer{transform:none}
+.dhead{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start}
+.dhead h2{font-size:19px;margin:6px 0 2px}
+.dbody{flex:1;overflow:auto}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:10px 14px;padding:16px 20px;margin:0;font-size:14.5px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.callout{margin:0 20px 16px;border-radius:10px;padding:12px 14px;background:var(--amber-soft);color:var(--text);font-size:14px;display:flex;gap:10px}
+.callout svg{color:var(--amber);margin-top:2px}
+.dfoot{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap}
+.dsec{padding:4px 20px 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+
+/* toast */
+.toast{visibility:hidden;position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--text);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:14px;align-items:center;box-shadow:var(--shadow-lg);transition:transform .2s;z-index:30;font-weight:500}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast button{background:none;border:0;color:var(--bg);font-weight:700;text-decoration:underline;cursor:pointer;min-height:36px;padding:0 8px}
+
+.screen{display:none}.screen.on{display:block}
+.mobnav,.fab{display:none}
+
+@media (max-width:960px){
+  .app{grid-template-columns:1fr}
+  aside{display:none}
+  .topbar{padding:10px 16px}
+  .topbar .desk{display:none}
+  .mark.mob{display:block}
+  .topbar .grow{display:none}
+  .content{padding:16px 16px 96px}
+  .cols,.formgrid{grid-template-columns:1fr}
+  .resultcard{position:static}
+  .item{grid-template-columns:4px 56px minmax(0,1fr);padding-right:14px}
+  .item .right{grid-column:3;justify-content:flex-start;margin-top:6px;flex-wrap:wrap;min-width:0}
+  .done-btn{opacity:1}
+  .when .dd{font-size:18px}
+  .two{grid-template-columns:1fr}
+  .kv{grid-template-columns:110px 1fr}
+  .hide-m{display:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 20px;padding:0 16px;scrollbar-width:none}
+  .chip{flex:none}
+  .mobnav{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+  .mobnav button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:600;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+  .mobnav button[aria-current="page"]{color:var(--accent)}
+  .mobnav .count{position:absolute;top:6px;left:calc(50% + 6px);background:var(--red);color:#fff;font-size:11px;border-radius:9px;padding:0 6px;line-height:17px}
+  .fab{display:grid;place-items:center;position:fixed;right:16px;bottom:74px;width:56px;height:56px;border-radius:16px;background:var(--accent);color:var(--on-accent);border:0;box-shadow:var(--shadow-lg);z-index:11}
+  .fab svg{width:24px;height:24px}
+  .toast{bottom:84px;width:calc(100% - 32px);justify-content:space-between}
+  .drawer{width:100%}
+  #calMonth{display:none}
+  .calbar h2{min-width:0;flex:1;font-size:16px}
+}
+@media (min-width:961px){#calAgendaWrap.auto{display:none}}
+
+/* ---- v3: metas, audiências, ficha, próximo passo ---- */
+:root{--teal:#0f766e;--teal-soft:#dff3f0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--teal:#5eead4;--teal-soft:#12312e}}
+:root[data-theme="dark"]{--teal:#5eead4;--teal-soft:#12312e}
+.tag.teal{background:var(--teal-soft);color:var(--teal)}
+.when .wd b{color:var(--accent);font-weight:700}
+.fatal{font-size:13px;color:var(--muted);margin-top:2px}
+.fatal b{color:var(--text)}
+.fatal .late{color:var(--red);font-weight:700}
+.who.linklike{font-weight:700;display:block;max-width:100%}
+#processo .item .who{display:none}
+.linklike{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.linklike:hover{color:var(--accent);text-decoration:underline}
+.marginsel{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13.5px}
+.marginsel select{min-height:36px}
+.aud{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--border);cursor:pointer}
+.aud:first-of-type{border-top:0}
+.aud:hover{background:var(--surface-2)}
+.aud .ad{border-radius:10px;background:var(--teal-soft);color:var(--teal);text-align:center;padding:6px 0;line-height:1.15}
+.aud .ad b{display:block;font-size:17px}
+.aud .ad span{font-size:11px;font-weight:700;text-transform:uppercase}
+.prog{height:6px;border-radius:3px;background:var(--gray-soft);overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--teal)}
+.audcard{padding:18px 20px;display:grid;grid-template-columns:96px minmax(0,1fr) 300px;gap:20px;border-top:1px solid var(--border)}
+.audcard:first-child{border-top:0}
+.audcard .ad{border-radius:12px;background:var(--teal-soft);color:var(--teal);text-align:center;padding:10px 0;line-height:1.2;align-self:start}
+.audcard .ad b{display:block;font-size:24px}
+.audcard .ad span{font-size:12px;font-weight:700;text-transform:uppercase}
+.audcard .ad em{display:block;font-style:normal;font-weight:700;font-size:15px;margin-top:4px}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;min-height:28px}
+.check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--teal)}
+.check .doneTxt{color:var(--muted);text-decoration:line-through}
+.ev.teal{background:var(--teal-soft);color:var(--teal)}
+.ev.meta{background:none;border:1px dashed currentColor;border-left-width:1px;color:var(--muted);font-weight:600}
+/* ficha */
+.back{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-weight:600;border:0;background:none;cursor:pointer;padding:0;margin-bottom:10px;min-height:32px}
+.back:hover{color:var(--text)}
+.fhead{padding:18px 20px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.fhead h1{font-size:22px}
+.facts{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:6px}
+.facts b{color:var(--text);font-weight:600}
+.tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--border);overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 10px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs .n{background:var(--gray-soft);border-radius:9px;padding:0 6px;font-size:12px;margin-left:4px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.timeline{list-style:none;margin:0;padding:8px 20px 16px}
+.timeline li{display:grid;grid-template-columns:72px 14px minmax(0,1fr);gap:12px;padding:10px 0;position:relative}
+.timeline li::before{content:"";position:absolute;left:90px;top:26px;bottom:-10px;width:2px;background:var(--border)}
+.timeline li:last-child::before{display:none}
+.timeline .td{font-size:13px;color:var(--muted);font-weight:600;padding-top:1px}
+.timeline .tdot{width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);margin-top:3px;position:relative;z-index:1}
+.timeline .tdot.ok{border-color:var(--green)} .timeline .tdot.aud{border-color:var(--teal)} .timeline .tdot.git{border-color:var(--border-strong)}
+.timeline .tt{font-weight:600}
+.timeline .ts{color:var(--muted);font-size:13.5px}
+.mini{padding:10px 16px;border-top:1px solid var(--border);font-size:14px}
+.mini:first-of-type{border-top:0}
+.empty{padding:16px;color:var(--muted);font-size:14px}
+/* diálogo próximo passo */
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:40;background:rgba(10,12,16,.45);padding:16px}
+.modal.on{display:grid}
+.dialog{background:var(--surface);border-radius:16px;box-shadow:var(--shadow-lg);width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto}
+.dialog header{padding:18px 20px 6px}
+.dialog h2{margin:0;font-size:19px}
+.dialog .body{padding:8px 20px 4px}
+.dialog footer{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--border);margin-top:12px}
+.nextopt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.nextopt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.nextopt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.nextopt .s{color:var(--muted);font-size:13px}
+.item.follow .bar{background:var(--border-strong)}
+@media (max-width:960px){
+  .audcard{grid-template-columns:72px minmax(0,1fr)}
+  .audcard .chk{grid-column:1/-1}
+  .fgrid{grid-template-columns:1fr}
+  .fhead{flex-direction:column;gap:12px}.fhead>div{width:100%}
+  .facts{flex-direction:column;gap:2px}
+  .mobnav{grid-template-columns:repeat(4,1fr)}
+  .modal{place-items:end center;padding:0}
+  .dialog{border-radius:16px 16px 0 0;width:100%}
+  .timeline li{grid-template-columns:56px 14px minmax(0,1fr)}
+  .timeline li::before{left:74px}
+}
+
+/* ---- app real ---- */
+[hidden]{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:var(--bg)}
+.login .box{width:min(460px,100%);background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:28px}
+.login .mark{width:56px;height:56px;margin-bottom:14px}
+.login h1{font-size:22px;margin:0 0 2px;color:var(--brand)}
+.login .sub{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:600;margin-bottom:20px}
+.login ol{padding-left:20px;color:var(--muted);font-size:14px;margin:0 0 16px}
+.login ol li{margin-bottom:4px}
+.login a{color:var(--accent);font-weight:600}
+.err{color:var(--red);font-size:13.5px;font-weight:600;margin-top:8px}
+.loading{display:grid;place-items:center;min-height:60vh;color:var(--muted);gap:10px;text-align:center}
+.loading .mark{width:48px;height:48px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.status .warn{color:var(--amber);font-weight:600}
+.status button{all:unset;cursor:pointer;color:var(--accent);font-weight:600}
+.pre{white-space:pre-wrap;font-size:13.5px;color:var(--muted);background:var(--surface-2);border-radius:10px;padding:12px 14px;margin:0 20px 16px}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.banner{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+.banner.red{background:var(--red-soft);color:var(--text)} .banner.red svg{color:var(--red)}
+.banner.amber{background:var(--amber-soft)} .banner.amber svg{color:var(--amber)}
+.saving{opacity:.6;pointer-events:none}
+.what.small{font-size:13px;color:var(--muted)}
+@media (max-width:960px){.formrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16m0 4v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="logo-ih" viewBox="120 150 1720 1580"><path d="M164 197H632A273 273 0 0 1 905 470V1690M437 938V1690M905 1130A292 292 0 0 1 1490 1130V1445A233 233 0 0 0 1723 1678H1802" fill="none" stroke="currentColor" stroke-width="66"/><circle cx="437" cy="665" r="66" fill="var(--brand-dot)"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+</svg>
+
+
+<!-- ENTRADA -->
+<div class="login" id="login" hidden>
+  <form class="box" id="loginForm">
+    <svg class="mark" role="img" aria-label="Icaro Hostt"><use href="#logo-ih"/></svg>
+    <h1>Icaro Hostt</h1><div class="sub">Advocacia · Prazos</div>
+    <p style="margin:0 0 10px">Para abrir o painel, cole sua chave de acesso do GitHub.</p>
+    <ol>
+      <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a>.</li>
+      <li>Em <b>Repository access</b>, escolha <b>Only select repositories → djen-monitor</b>.</li>
+      <li>Em <b>Permissions → Contents</b>, escolha <b>Read and write</b>. Gere e copie a chave.</li>
+    </ol>
+    <div class="f"><label for="tok">Chave de acesso</label><input type="password" id="tok" autocomplete="off" placeholder="github_pat_…" required></div>
+    <label class="toggle" style="margin:8px 0 16px"><input type="checkbox" id="lembrar" checked><span>Lembrar neste aparelho<br><span class="hint">Desmarque em computadores compartilhados.</span></span></label>
+    <button class="btn primary" style="width:100%" type="submit">Entrar</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside aria-label="Navegação">
+    <div class="brand"><svg class="mark" role="img" aria-label="Icaro Hostt"><use href="#logo-ih"/></svg><div class="bname"><b>Icaro Hostt</b><span>Advocacia</span></div></div>
+    <button class="navb" data-s="hoje"><svg class="i"><use href="#i-home"/></svg>Hoje<span class="count" data-urg></span></button>
+    <button class="navb" data-s="calendario"><svg class="i"><use href="#i-cal"/></svg>Calendário</button>
+    <button class="navb" data-s="audiencias"><svg class="i"><use href="#i-gavel"/></svg>Audiências</button>
+    <button class="navb" data-s="prazos"><svg class="i"><use href="#i-list"/></svg>Todos os prazos</button>
+    <button class="navb" data-s="processos"><svg class="i"><use href="#i-users"/></svg>Processos</button>
+    <div class="spacer"></div>
+    <div class="status" role="status" id="status"></div>
+  </aside>
+
+  <main>
+    <div class="topbar"><svg class="mark mob" role="img" aria-label="Icaro Hostt – Advocacia"><use href="#logo-ih"/></svg>
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><span class="sr">Buscar</span><input type="search" id="q" placeholder="Buscar cliente, parte ou nº do processo" style="border:0;min-height:auto;padding:0;background:none"><kbd class="desk">/</kbd></label>
+      <div class="grow"></div>
+      <button class="iconbtn" id="reload" aria-label="Atualizar dados"><svg class="i"><use href="#i-sync"/></svg></button>
+      <button class="iconbtn" id="theme" aria-label="Alternar tema claro/escuro"><svg class="i"><use href="#i-moon"/></svg></button>
+      <button class="btn primary desk" data-new><svg class="i"><use href="#i-plus"/></svg>Novo prazo</button>
+    </div>
+
+    <div class="content" id="content">
+      <div class="loading" id="loading"><svg class="mark" aria-hidden="true"><use href="#logo-ih"/></svg>Carregando prazos…</div>
+
+      <section class="screen" id="hoje" aria-labelledby="h-hoje">
+        <div class="pagehead"><div><h1 id="h-hoje"></h1><p class="lede" id="resumo"></p></div><div class="grow"></div>
+          <label class="marginsel"><svg class="i"><use href="#i-flag"/></svg>Meta interna:<select id="margem"><option value="0">no dia fatal</option><option value="1">1 dia útil antes</option><option value="2">2 dias úteis antes</option><option value="3">3 dias úteis antes</option><option value="5">5 dias úteis antes</option></select></label></div>
+        <div id="banners"></div>
+        <div class="chips" role="group" aria-label="Filtrar" id="chips"></div>
+        <div class="cols">
+          <div id="grupos"></div>
+          <div class="side">
+            <div class="card"><h2>Próximas audiências e sessões</h2><div id="sideAud"></div><div style="padding:4px 16px 12px"><button class="btn sm ghost" data-s="audiencias" style="padding:0">Ver todas →</button></div></div>
+            <div class="card"><h2>Última coleta do DJEN</h2><ul class="feed" id="feed"></ul></div>
+            <div class="card"><div class="note"><svg class="i"><use href="#i-info"/></svg><span>A <b>meta</b> é a sua data de trabalho; o <b>fatal</b> é o vencimento calculado pela análise diária. São datas de apoio: confirme no sistema do tribunal.</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="calendario" aria-labelledby="h-cal">
+        <div class="pagehead"><div><h1 id="h-cal">Calendário</h1><p class="lede">Metas, vencimentos, audiências e dias sem contagem de prazo</p></div><div class="grow"></div>
+          <select aria-label="Foro" id="calForo"></select></div>
+        <div class="card">
+          <div class="calbar">
+            <button class="iconbtn" id="calPrev" aria-label="Mês anterior"><svg class="i"><use href="#i-chev-l"/></svg></button>
+            <h2 id="calTitle"></h2>
+            <button class="iconbtn" id="calNext" aria-label="Próximo mês"><svg class="i"><use href="#i-chev-r"/></svg></button>
+            <button class="btn sm" id="calToday">Hoje</button>
+            <div style="flex:1"></div>
+            <div class="seg hide-m" role="group" aria-label="Visualização"><button aria-pressed="true" data-view="mes">Mês</button><button aria-pressed="false" data-view="agenda">Agenda</button></div>
+          </div>
+          <div class="cal" id="calMonth" role="grid"></div>
+          <div id="calAgendaWrap" class="auto"><div class="agenda" id="calAgenda"></div></div>
+          <div class="legend"><span><i class="sw" style="border:1.5px dashed var(--muted)"></i>Meta interna</span><span><i class="sw" style="background:var(--red)"></i>Fatal em até 2 dias úteis</span><span><i class="sw" style="background:var(--amber)"></i>Até 5 dias úteis</span><span><i class="sw" style="background:var(--accent)"></i>Mais adiante</span><span><i class="sw" style="background:var(--teal)"></i>Audiência / sessão</span><span><i class="sw" style="background:repeating-linear-gradient(135deg,var(--hol-text) 0 3px,transparent 3px 5px)"></i>Sem expediente / suspensão</span></div>
+        </div>
+      </section>
+
+      <section class="screen" id="audiencias" aria-labelledby="h-aud">
+        <div class="pagehead"><div><h1 id="h-aud">Audiências e sessões</h1><p class="lede">Checklist de preparação · lembretes no Agenda na véspera e 1 hora antes</p></div><div class="grow"></div><button class="btn primary" id="novaAud"><svg class="i"><use href="#i-plus"/></svg>Nova audiência</button></div>
+        <div class="card" id="audList"></div>
+      </section>
+
+      <section class="screen" id="prazos" aria-labelledby="h-prz">
+        <div class="pagehead"><div><h1 id="h-prz">Todos os prazos</h1><p class="lede">Em aberto, vencidos sem baixa e cumpridos recentes</p></div></div>
+        <div class="card">
+          <div class="toolbar"><div class="seg" role="group" aria-label="Situação" id="segSit"><button aria-pressed="true" data-sit="aberto">Em aberto</button><button aria-pressed="false" data-sit="venc">Vencidos</button><button aria-pressed="false" data-sit="cumpr">Cumpridos</button></div></div>
+          <div class="tw"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="screen" id="processos" aria-labelledby="h-procs">
+        <div class="pagehead"><div><h1 id="h-procs">Processos</h1><p class="lede">Tudo de cada processo numa tela só</p></div></div>
+        <div class="card"><div class="tw"><table><thead><tr><th>Cliente e partes</th><th class="hide-m">Órgão</th><th>Próxima data</th><th class="hide-m">Itens</th></tr></thead><tbody id="procBody"></tbody></table></div></div>
+      </section>
+
+      <section class="screen" id="processo" aria-labelledby="f-title">
+        <button class="back" id="f-back"><svg class="i"><use href="#i-chev-l"/></svg>Voltar</button>
+        <div class="card" style="margin-bottom:20px">
+          <div class="fhead"><div style="flex:1;min-width:0"><h1 id="f-title"></h1><div class="facts" id="f-facts"></div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="f-novoPrazo"><svg class="i"><use href="#i-plus"/></svg>Prazo</button><button class="btn" id="f-novaAud"><svg class="i"><use href="#i-plus"/></svg>Audiência</button></div></div>
+          <div class="tabs" role="tablist" id="f-tabs"></div>
+        </div>
+        <div class="fgrid"><div id="f-main"></div><div class="side" id="f-side"></div></div>
+      </section>
+
+      <section class="screen" id="novo" aria-labelledby="h-novo">
+        <div class="pagehead"><div><h1 id="h-novo">Novo prazo</h1><p class="lede">O vencimento e a meta são calculados na hora com o calendário do foro.</p></div></div>
+        <div class="formgrid">
+          <form class="card" id="formNovo" onsubmit="return false" novalidate>
+            <fieldset><legend><span class="step">1</span>Processo</legend>
+              <div class="f"><label for="n-proc">Número do processo</label><input type="text" id="n-proc" inputmode="numeric" autocomplete="off" list="procList" placeholder="0000000-00.0000.0.00.0000"><datalist id="procList"></datalist><span id="n-procInfo" class="hint"></span></div>
+              <div class="formrow">
+                <div class="f"><label for="n-partes">Partes (cliente x parte contrária)</label><input type="text" id="n-partes" placeholder="Ex.: Maria Silva (autora) x Banco X"></div>
+                <div class="f"><label for="n-foro">Foro (calendário)</label><select id="n-foro"></select></div>
+              </div>
+            </fieldset>
+            <fieldset><legend><span class="step">2</span>Ato e prazo</legend>
+              <div class="f"><label>Providência</label><div class="presets" role="group" aria-label="Providências comuns" id="presets"></div>
+                <input type="text" id="n-prov" placeholder="Descreva a providência" style="margin-top:8px"></div>
+              <div class="formrow">
+                <div class="f"><label for="n-disp">Disponibilização no DJEN</label><input type="date" id="n-disp"><span class="hint">Publicação = 1º dia útil seguinte</span></div>
+                <div class="f"><label for="n-dias">Prazo em dias úteis</label><input type="number" id="n-dias" value="15" min="1" max="200"></div>
+              </div>
+              <div class="f"><label for="n-meta">Meta interna</label><select id="n-meta"><option value="0">No dia fatal</option><option value="1">1 dia útil antes</option><option value="2">2 dias úteis antes</option><option value="3">3 dias úteis antes</option><option value="5">5 dias úteis antes</option></select></div>
+              <div class="f"><label for="n-obs">Observação <span class="hint">(opcional)</span></label><textarea id="n-obs" rows="2" placeholder="Ex.: conferir íntegra no eproc"></textarea></div>
+            </fieldset>
+            <fieldset><legend><span class="step">3</span>Agenda</legend>
+              <p class="hint" style="margin:0">Os eventos (na meta, com lembretes 3 dias, 1 dia e no dia, e um de segurança no dia fatal) são criados pela análise da manhã seguinte. Se o prazo for muito próximo, crie o evento você mesmo.</p>
+            </fieldset>
+          </form>
+          <div class="card resultcard" aria-live="polite">
+            <div class="result"><div class="lbl">Meta interna</div><div class="big" id="r-meta">—</div>
+              <div class="lbl" style="margin-top:10px">Vencimento fatal</div><div style="font-size:18px;font-weight:700" id="r-venc">—</div><div id="r-rel" style="margin-top:4px"></div></div>
+            <div id="r-warn"></div>
+            <ol class="steps" id="r-steps"></ol>
+            <div class="formactions"><button class="btn primary" style="flex:1" id="save">Salvar prazo</button><button class="btn ghost" data-s="hoje">Cancelar</button></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="signature"><svg class="mark" aria-hidden="true"><use href="#logo-ih"/></svg>Icaro Hostt – Advocacia · OAB/MG 214.401</div>
+    </div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" id="drawer">
+  <div class="dhead"><div style="flex:1;min-width:0"><span id="d-tag"></span><h2 id="d-title"></h2><div class="meta" id="d-sub"></div></div><button class="iconbtn" id="d-close" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="dbody" id="d-body"></div>
+  <div class="dfoot" id="d-foot"></div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><div class="dialog" id="dialog"></div></div>
+
+<nav class="mobnav" aria-label="Navegação" id="mobnav" hidden>
+  <button data-s="hoje"><svg class="i"><use href="#i-home"/></svg>Hoje<span class="count" data-urg></span></button>
+  <button data-s="calendario"><svg class="i"><use href="#i-cal"/></svg>Calendário</button>
+  <button data-s="audiencias"><svg class="i"><use href="#i-gavel"/></svg>Audiências</button>
+  <button data-s="processos"><svg class="i"><use href="#i-users"/></svg>Processos</button>
+</nav>
+<button class="fab" data-new aria-label="Novo prazo" id="fab" hidden><svg class="i"><use href="#i-plus"/></svg></button>
+<div class="toast" role="status" aria-live="polite" id="toast"><span id="toast-msg"></span><button id="undo">Desfazer</button></div>
+
+<script>
+"use strict";
+// ======================= configuração =======================
+const REPO={owner:"icarohostt",repo:"djen-monitor",branch:"main"};
+const ARQ={prazos:"estado/prazos.json",vencidos:"estado/vencidos.json",concluidos:"estado/concluidos.json",calendario:"estado/calendario.json",
+ config:"estado/config.json",audiencias:"estado/audiencias.json",acomp:"estado/acompanhamentos.json",intim:"estado/intimacoes.json",latest:"dados/latest.json"};
+const PADRAO={prazos:[],vencidos:[],concluidos:[],calendario:{},config:{meta_dias_uteis:2,meta_pode_cair_antes_do_recesso:true,agenda_email:"icarohostt@gmail.com"},audiencias:[],acomp:[],intim:[],latest:{items:[]}};
+const FOROS_NUM={".8.13.0194":"TJMG – Coronel Fabriciano",".8.13.0687":"TJMG – Timóteo",".8.13.0313":"TJMG – Ipatinga",".4.06.3814":"TRF6 – Ipatinga"};
+// feriados nacionais/forenses fixos (complementam estado/calendario.json)
+const NACIONAIS={"2026-12-25":"Natal","2027-01-01":"Confraternização Universal","2027-03-26":"Sexta-feira Santa","2027-04-21":"Tiradentes","2027-05-01":"Dia do Trabalho","2027-09-07":"Independência","2027-10-12":"N. Sra. Aparecida","2027-11-02":"Finados","2027-11-15":"Proclamação da República","2027-11-20":"Consciência Negra","2027-12-08":"Dia da Justiça","2027-12-25":"Natal"};
+
+// ======================= utilidades =======================
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const[y,m,d]=String(s).slice(0,10).split("-").map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESL=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const DOW=["dom","seg","ter","qua","qui","sex","sáb"];
+const DOWL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const dm=d=>String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");
+const dmy=d=>dm(d)+"/"+d.getFullYear();
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const hojeBR=()=>{const s=new Date().toLocaleDateString("en-CA",{timeZone:"America/Sao_Paulo"});return parse(s)};
+let HOJE=hojeBR();
+const store={get(k){try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch(e){return null}},
+ set(k,v,persist){try{(persist?localStorage:sessionStorage).setItem(k,v)}catch(e){}},
+ del(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}};
+
+// ======================= GitHub =======================
+let TOKEN=store.get("ih_token");
+async function gh(path,opt={}){
+ const r=await fetch("https://api.github.com"+path,{...opt,headers:{"Authorization":"Bearer "+TOKEN,"Accept":opt.accept||"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.body?{"Content-Type":"application/json"}:{})}});
+ if(!r.ok){const e=new Error("GitHub "+r.status);e.status=r.status;try{e.body=await r.text()}catch(_){}throw e}
+ return opt.raw?r.text():r.status===204?null:r.json();
+}
+const repoPath=p=>`/repos/${REPO.owner}/${REPO.repo}${p}`;
+async function headSha(){return(await gh(repoPath(`/git/ref/heads/${REPO.branch}`))).object.sha}
+async function lerArquivo(path,ref){
+ try{const t=await gh(repoPath(`/contents/${path}?ref=${ref}`),{accept:"application/vnd.github.raw+json",raw:true});return JSON.parse(t)}
+ catch(e){if(e.status===404)return undefined;throw e}
+}
+async function lerTudo(ref){
+ const ks=Object.keys(ARQ);const vs=await Promise.all(ks.map(k=>lerArquivo(ARQ[k],ref)));
+ const o={};ks.forEach((k,i)=>o[k]=vs[i]===undefined?structuredClone(PADRAO[k]):vs[i]);
+ o.config={...PADRAO.config,...o.config};return o;
+}
+// grava vários arquivos num único commit; refaz a operação se alguém gravou no meio tempo
+async function gravar(chaves,mutar,msg){
+ for(let tent=0;tent<3;tent++){
+  const sha=await headSha();
+  const atual={};await Promise.all(chaves.map(async k=>{const v=await lerArquivo(ARQ[k],sha);atual[k]=v===undefined?structuredClone(PADRAO[k]):v}));
+  if(atual.config)atual.config={...PADRAO.config,...atual.config};
+  const ret=mutar(atual);
+  const base=(await gh(repoPath(`/git/commits/${sha}`))).tree.sha;
+  const tree=await gh(repoPath("/git/trees"),{method:"POST",body:JSON.stringify({base_tree:base,tree:chaves.map(k=>({path:ARQ[k],mode:"100644",type:"blob",content:JSON.stringify(atual[k],null,1)+"\n"}))})});
+  const c=await gh(repoPath("/git/commits"),{method:"POST",body:JSON.stringify({message:"Painel: "+msg,tree:tree.sha,parents:[sha]})});
+  try{await gh(repoPath(`/git/refs/heads/${REPO.branch}`),{method:"PATCH",body:JSON.stringify({sha:c.sha,force:false})});Object.assign(D,atual);D.sha=c.sha;return ret}
+  catch(e){if(e.status!==422||tent===2)throw e}
+ }
+}
+
+// ======================= estado =======================
+let D=null; // dados carregados
+let carregadoEm=null;
+async function carregar(){const sha=await headSha();const o=await lerTudo(sha);o.sha=sha;D=o;carregadoEm=new Date();HOJE=hojeBR()}
+
+// ======================= calendário forense =======================
+function foroDe(it){
+ if(it.foro)return it.foro;
+ const obs=(it.observacao||"")+" "+(it.orgao||"");
+ if(/Câmara|2ª instância|TJMG,/i.test(obs)&&!/Vara|Juizado/i.test(obs))return"TJMG – 2ª instância";
+ for(const[suf,f]of Object.entries(FOROS_NUM))if(String(it.processo||"").endsWith(suf))return f;
+ if(/Fabriciano/i.test(obs))return"TJMG – Coronel Fabriciano";
+ if(/Ipatinga/i.test(obs))return/TRF6|JEF/i.test(obs)?"TRF6 – Ipatinga":"TJMG – Ipatinga";
+ if(/Timóteo/i.test(obs))return"TJMG – Timóteo";
+ return"TJMG – Coronel Fabriciano";
+}
+const ehJec=it=>/Juizado|JEC/i.test((it.observacao||"")+(it.orgao||""))&&!/JEF/i.test(it.observacao||"");
+const cacheSem={};
+function semExpMapa(foro){
+ if(cacheSem[foro])return cacheSem[foro];
+ const m={...NACIONAIS};const cal=D.calendario||{};
+ const add1=f=>(cal[f]?.datas_sem_expediente||[]).forEach(x=>{m[x.data]=x.motivo});
+ add1(foro);
+ if(foro.startsWith("TJMG"))Object.keys(cal).filter(k=>k.startsWith("TJMG")).forEach(k=>(cal[k].datas_sem_expediente||[]).forEach(x=>{if(!/municipal/i.test(x.motivo))m[x.data]=m[x.data]||x.motivo}));
+ return cacheSem[foro]=m;
+}
+const recesso=d=>(d.getMonth()==11&&d.getDate()>=20)||(d.getMonth()==0&&d.getDate()<=20);
+function semExp(d,foro){const m=semExpMapa(foro);return m[iso(d)]||(recesso(d)?"Recesso forense – prazos suspensos (art. 220 CPC)":null)}
+const fds=d=>d.getDay()==0||d.getDay()==6;
+const util=(d,foro)=>!fds(d)&&!semExp(d,foro);
+function du(alvo,foro){if(iso(alvo)<iso(HOJE))return -1;let n=0,d=new Date(HOJE);while(iso(d)<iso(alvo)){d=add(d,1);if(util(d,foro))n++}return n}
+function voltaUteis(d,k,foro){let x=new Date(d),c=0;while(c<k){x=add(x,-1);if(util(x,foro))c++}return x}
+function somaUteis(d,k,foro="TJMG – Coronel Fabriciano"){let x=new Date(d),c=0;while(c<k){x=add(x,1);if(util(x,foro))c++}return x}
+function contagem(disp,n,foro){let pub=add(disp,1);while(!util(pub,foro))pub=add(pub,1);let ini=add(pub,1);while(!util(ini,foro))ini=add(ini,1);
+ let d=ini,c=1,exc=[];while(c<n){d=add(d,1);if(fds(d))continue;if(semExp(d,foro)){exc.push(d);continue}c++}return{pub,ini,fim:d,exc}}
+function cobertoAte(foro){return D.calendario?.[foro]?.coberto_ate||null}
+
+// ======================= derivações =======================
+const clienteDe=it=>String(it.cliente||it.partes||"").split(/\s+x\s+/i)[0].replace(/\s*\(.*?\)\s*/g," ").trim();
+const partesDe=it=>String(it.cliente||it.partes||"—");
+function metaDe(it){
+ if(it.meta)return parse(it.meta);
+ const foro=foroDe(it),f=parse(it.vencimento),k=+D.config.meta_dias_uteis||0;
+ let m=voltaUteis(f,k,foro);
+ if(!D.config.meta_pode_cair_antes_do_recesso&&recesso(add(m,0))===false&&m<f){
+  // se a meta caiu antes do recesso e o fatal é depois dele, segura a meta no 1º dia útil após o recesso
+  const fimRec=new Date(f.getMonth()<=0?f.getFullYear():f.getFullYear(),0,21);
+  if(f>=fimRec&&m<add(fimRec,-32)){let x=fimRec;while(!util(x,foro))x=add(x,1);if(x<=f)m=x}
+ }
+ return m;
+}
+function enrich(it,kind){const foro=foroDe(it),f=parse(it.vencimento);const m=kind==="venc"?f:metaDe(it);
+ return{...it,_kind:kind,_foro:foro,_f:f,_m:m,nf:kind==="venc"?-1:du(f,foro),nm:kind==="venc"?-1:(iso(m)<iso(HOJE)?-1:du(m,foro))}}
+const COR=n=>n<=2?"red":n<=5?"amber":"blue";
+function fatalTag(n){if(n<0)return`<span class="tag red">${ic("alert")}Vencido</span>`;const t=n===0?"Fatal hoje":n===1?"Fatal em 1 dia útil":`Fatal em ${n} dias úteis`;return`<span class="tag ${COR(n)}">${ic(n<=2?"alert":"clock")}${t}</span>`}
+const relTxt=n=>n<0?"já passou":n===0?"hoje":n===1?"em 1 dia útil":`em ${n} dias úteis`;
+const diasDesde=d=>Math.round((HOJE-d)/864e5);
+const keyOf=it=>`${it.id}|${it.providencia}`;
+function tipoDe(prov){const p=(prov||"").toLowerCase();
+ if(/apela/.test(p))return"apelacao";if(/embargos|\bed\b/.test(p))return"ed";if(/agravo/.test(p))return"agravo";if(/recurso inominado/.test(p))return"ri";
+ if(/custas/.test(p))return"custas";if(/document|hipossufic|irpf|extrato/.test(p))return"docs";if(/manifest|réplica|impugna/.test(p))return"manif";
+ if(/julgamento|sustenta|oposição/.test(p))return"sessao";if(/e-mail|audiência/.test(p))return"aud";return"outro"}
+const PROXIMOS={
+ apelacao:[["Acompanhar contrarrazões do apelado",20],["Conferir remessa dos autos ao tribunal",30]],
+ ed:[["Acompanhar a decisão dos embargos (o prazo do recurso reabre depois dela)",10]],
+ agravo:[["Acompanhar pedido de efeito suspensivo / tutela recursal",5],["Juntar cópia do agravo no 1º grau, se for o caso (art. 1.018 CPC)",3]],
+ ri:[["Acompanhar contrarrazões e remessa à Turma Recursal",15]],
+ custas:[["Conferir se a distribuição foi mantida/restabelecida",5]],
+ docs:[["Acompanhar decisão sobre a gratuidade",10]],
+ manif:[["Acompanhar a próxima decisão",15]],
+ sessao:[["Conferir o resultado do julgamento",10]],
+ aud:[["Conferir se o link da audiência foi enviado",10]],
+ outro:[["Acompanhar o andamento do processo",15]],
+};
+function agendaLink(evId){try{return"https://calendar.google.com/calendar/event?eid="+btoa(evId+" "+D.config.agenda_email).replace(/=+$/,"")}catch(e){return null}}
+function filtroQ(it){const q=$("q").value.trim().toLowerCase();if(!q)return true;return[it.processo,it.cliente,it.partes,it.providencia,it.texto,it.tipo].join(" ").toLowerCase().includes(q.replace(/[^\p{L}\p{N}\s.-]/gu,""))}
+
+// ======================= renderização: HOJE =======================
+let filtro="todos";
+function render(){
+ cacheReset();
+ const all=D.prazos.map(x=>enrich(x,"aberto")).filter(filtroQ).sort((a,b)=>iso(a._m).localeCompare(iso(b._m))||iso(a._f).localeCompare(iso(b._f)));
+ const venc=D.vencidos.map(x=>enrich(x,"venc")).filter(filtroQ);
+ const fatalHoje=all.filter(x=>x.nf===0),metaAtras=all.filter(x=>x.nf>0&&x.nm<=0),prox=all.filter(x=>x.nm>0&&x.nm<=2),sem=all.filter(x=>x.nm>2&&x.nm<=5),dep=all.filter(x=>x.nm>5);
+ const fol=D.acomp.filter(filtroQ).map(a=>({...a,n:du(parse(a.data),"TJMG – Coronel Fabriciano")})).sort((a,b)=>a.data.localeCompare(b.data));
+ const nUrg=D.prazos.map(x=>enrich(x,"aberto")).filter(x=>x.nf<=2).length;
+ document.querySelectorAll("[data-urg]").forEach(e=>{e.textContent=nUrg||"";e.setAttribute("aria-label",nUrg+" urgentes")});
+ $("h-hoje").textContent=`${DOWL[HOJE.getDay()][0].toUpperCase()+DOWL[HOJE.getDay()].slice(1)}, ${HOJE.getDate()} de ${MESL[HOJE.getMonth()]}`;
+ const nm=metaAtras.length+fatalHoje.length;
+ $("resumo").innerHTML=[fatalHoje.length?`<b style="color:var(--red)">${fatalHoje.length===1?"1 prazo fatal hoje":fatalHoje.length+" prazos fatais hoje"}</b>`:"",
+  nm===1?"1 meta para hoje ou atrasada":`${nm} metas para hoje ou atrasadas`,
+  venc.length===1?"1 vencido aguardando baixa":`${venc.length} vencidos aguardando baixa`].filter(Boolean).join(" · ")+".";
+ $("margem").value=String(D.config.meta_dias_uteis);
+ // avisos
+ const b=[];const gerado=D.latest?.gerado_em?parse(D.latest.gerado_em):null;
+ if(!gerado||iso(gerado)<iso(HOJE)&&!fds(HOJE))b.push(`<div class="banner red">${ic("alert")}<div><b>A coleta do DJEN de hoje ainda não aconteceu ou falhou.</b> Última coleta: ${gerado?dmy(gerado):"desconhecida"}. Confira as intimações manualmente.</div></div>`);
+ const pend=[...D.prazos,...D.concluidos].filter(x=>x.agenda_pendente).length+D.audiencias.filter(a=>a.agenda_pendente).length;
+ if(pend)b.push(`<div class="banner amber">${ic("clock")}<div>${pend===1?"1 alteração feita aqui aguarda":pend+" alterações feitas aqui aguardam"} a análise da manhã para ir ao Google Agenda.</div></div>`);
+ $("banners").innerHTML=b.join("");
+ const chips=[["todos","Todos",all.length+venc.length],["hoje","Para hoje",nm,"danger"],["semana","Metas até 5 dias úteis",nm+prox.length+sem.length],["venc","Vencidos sem baixa",venc.length,"danger"],["acomp","Acompanhamentos",fol.length]];
+ $("chips").innerHTML=chips.map(([k,l,n,c])=>`<button class="chip ${c||""}" aria-pressed="${filtro===k}" data-f="${k}"><b>${n}</b>${l}</button>`).join("");
+ let g=[["venc","Vencidos sem baixa — confirme se foram cumpridos",venc,"red"],["hoje","Fatal hoje",fatalHoje,"red"],["hoje","Meta hoje ou atrasada — protocolar já",metaAtras,"red"],["semana","Meta nos próximos 2 dias úteis",prox,"amber"],["semana","Meta em até 5 dias úteis",sem,""],["todos","Mais adiante",dep,""]];
+ if(filtro==="hoje")g=g.filter(x=>x[0]==="hoje");if(filtro==="semana")g=g.filter(x=>x[0]==="hoje"||x[0]==="semana");if(filtro==="venc")g=g.filter(x=>x[0]==="venc");if(filtro==="acomp")g=[];
+ let html=g.filter(x=>x[2].length).map(([,t,l,c])=>`<section class="sec"><h2 class="sechead ${c}">${t}<span class="n">${l.length}</span></h2><div class="card">${l.map(item).join("")}</div></section>`).join("");
+ if((filtro==="todos"||filtro==="acomp")&&fol.length)html+=`<section class="sec"><h2 class="sechead">Acompanhamentos<span class="n">${fol.length}</span></h2><div class="card">${fol.map(follow).join("")}</div></section>`;
+ $("grupos").innerHTML=html||`<div class="card" style="padding:32px;text-align:center"><svg class="mark" style="width:40px;height:40px;opacity:.35;margin-bottom:8px" aria-hidden="true"><use href="#logo-ih"/></svg><br><b>Nada por aqui</b><p class="lede">${$("q").value?"Nenhum resultado para a busca.":"Nenhum item neste filtro."}</p></div>`;
+ const feedItems=(D.latest.items||[]).slice().sort((a,b)=>String(b.data_disponibilizacao).localeCompare(a.data_disponibilizacao)).slice(0,6);
+ $("feed").innerHTML=`<li><div class="d">Coleta: ${gerado?dmy(gerado)+" "+String(D.latest.gerado_em).slice(11,16):"—"}</div><div>${(D.latest.items||[]).length} comunicações no período ${D.latest.periodo?dm(parse(D.latest.periodo.inicio))+"–"+dm(parse(D.latest.periodo.fim)):""}</div></li>`+
+  feedItems.map(f=>`<li><div class="d">${dm(parse(f.data_disponibilizacao))} · ${esc(f.siglaTribunal)}</div><div><button class="linklike" data-proc="${esc(f.numeroprocessocommascara)}">${esc(f.tipoDocumento||f.tipoComunicacao)} · ${esc(f.numeroprocessocommascara)}</button></div><div class="meta">${esc(f.nomeOrgao)}</div></li>`).join("");
+ const prAud=D.audiencias.filter(a=>a.data>=iso(HOJE)).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ $("sideAud").innerHTML=prAud.slice(0,3).map(audMini).join("")||`<div class="empty">Nenhuma audiência futura cadastrada.</div>`;
+ renderStatus();renderTabela();renderProcs();renderAuds();bindAll();
+}
+function cacheReset(){for(const k in cacheSem)delete cacheSem[k]}
+function item(x){const f=x._f,m=x._m,isV=x._kind==="venc";
+ const k=isV||x.nf===0||x.nm<=0?"red":x.nm<=2?"amber":"";
+ const duv=/dúvida|confirmar|não verificad|conferir/i.test((x.observacao||"")+(x.base_contagem||""));
+ return `<div class="item ${k}" data-key="${esc(keyOf(x))}" data-kind="${x._kind}" tabindex="0" role="button" aria-label="${esc(x.providencia)}, ${esc(partesDe(x))}">
+  <span class="bar"></span>
+  <div class="when"><div class="dd">${dm(isV?f:m)}</div><div class="wd">${isV?"venceu":`<b>meta</b> · ${DOW[m.getDay()]}`}</div></div>
+  <div style="min-width:0"><button class="who linklike" data-proc="${esc(x.processo)}">${esc(partesDe(x))}</button><div class="what">${esc(x.providencia)}</div>
+   <div class="fatal">${isV?`<span class="late">Fatal era ${dm(f)} · há ${diasDesde(f)} dia${diasDesde(f)===1?"":"s"}</span>`:`Fatal: <b>${DOW[f.getDay()]} ${dm(f)}</b>${x.nm<0?` · <span class="late">meta passou ${dm(m)}</span>`:""}`}</div>
+   <div class="meta"><button class="copy" data-copy="${esc(x.processo)}" aria-label="Copiar número do processo">${esc(x.processo)}${ic("copy")}</button><span style="white-space:nowrap">${esc(x._foro)}</span>${duv?` <span class="tag warn">${ic("alert")}conferir</span>`:""}${x.agenda_pendente?` <span class="tag gray">${ic("clock")}agenda pendente</span>`:""}</div></div>
+  <div class="right">${fatalTag(x.nf)}<button class="btn sm done-btn" data-done="${esc(keyOf(x))}" data-kind="${x._kind}">${ic("check")}Cumprido</button></div></div>`}
+function follow(x){const d=parse(x.data);
+ return `<div class="item follow"><span class="bar"></span><div class="when"><div class="dd">${dm(d)}</div><div class="wd">${DOW[d.getDay()]}</div></div>
+  <div style="min-width:0"><button class="who linklike" data-proc="${esc(x.processo)}">${esc(x.partes||x.processo)}</button><div class="what">${esc(x.texto)}</div><div class="meta">${esc(x.origem||"")}</div></div>
+  <div class="right"><span class="tag gray">${ic("bell")}${x.n<0?"Atrasado":"Acompanhar "+relTxt(x.n)}</span><button class="btn sm done-btn" data-fdone="${esc(x.id)}">${ic("check")}Feito</button></div></div>`}
+function audMini(a){const d=parse(a.data),ck=a.checklist||[],ok=ck.filter(c=>c.feito).length;
+ return `<div class="aud" data-aud="${esc(a.id)}" role="button" tabindex="0"><div class="ad"><b>${d.getDate()}</b><span>${MES[d.getMonth()]}</span></div>
+  <div style="min-width:0"><div style="font-weight:700" class="who">${esc(a.partes||a.processo)}</div><div class="meta">${esc(a.tipo)}${a.hora?" · "+esc(a.hora):""}</div>
+  ${ck.length?`<div class="prog"><i style="width:${ok/ck.length*100}%"></i></div><div class="meta">Preparação: ${ok} de ${ck.length}</div>`:""}</div></div>`}
+function renderStatus(){
+ const g=D.latest?.gerado_em;const ok=g&&String(g).slice(0,10)===iso(HOJE);
+ $("status").innerHTML=`<span class="${ok?"ok":"warn"}">${ic(ok?"check":"alert")}${ok?"DJEN coletado hoje":"Coleta de hoje pendente"}</span><span>Atualizado às ${carregadoEm.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span><span><button id="sair">Sair deste aparelho</button></span>`;
+ $("sair").onclick=()=>{if(confirm("Remover a chave de acesso deste aparelho?")){store.del("ih_token");location.reload()}};
+}
+
+// ======================= tabela =======================
+let sit="aberto";
+function renderTabela(){
+ if(sit==="aberto"){$("thead").innerHTML=`<tr><th>Meta</th><th>Fatal</th><th>Cliente e partes</th><th class="hide-m">Providência</th><th>Situação</th></tr>`;
+  $("tbody").innerHTML=D.prazos.map(x=>enrich(x,"aberto")).filter(filtroQ).sort((a,b)=>iso(a._m).localeCompare(iso(b._m))).map(x=>`<tr data-key="${esc(keyOf(x))}" data-kind="aberto"><td><b>${dm(x._m)}</b> <span class="meta" style="display:inline">${DOW[x._m.getDay()]}</span></td><td>${dm(x._f)}</td><td><div style="font-weight:700">${esc(partesDe(x))}</div><div class="meta">${esc(x.processo)}</div></td><td class="hide-m">${esc(x.providencia)}</td><td>${fatalTag(x.nf)}</td></tr>`).join("")||`<tr><td colspan="5" class="empty">Nenhum prazo em aberto.</td></tr>`}
+ else if(sit==="venc"){$("thead").innerHTML=`<tr><th>Fatal</th><th>Cliente e partes</th><th class="hide-m">Providência</th><th>Há</th></tr>`;
+  $("tbody").innerHTML=D.vencidos.filter(filtroQ).map(x=>`<tr data-key="${esc(keyOf(x))}" data-kind="venc"><td><b>${dm(parse(x.vencimento))}</b></td><td><div style="font-weight:700">${esc(partesDe(x))}</div><div class="meta">${esc(x.processo)}</div></td><td class="hide-m">${esc(x.providencia)}</td><td><span class="tag red">${diasDesde(parse(x.vencimento))} dias</span></td></tr>`).join("")||`<tr><td colspan="4" class="empty">Nenhum vencido sem baixa.</td></tr>`}
+ else{$("thead").innerHTML=`<tr><th>Cumprido em</th><th>Cliente e partes</th><th class="hide-m">Providência</th><th>Fatal era</th></tr>`;
+  $("tbody").innerHTML=D.concluidos.filter(filtroQ).sort((a,b)=>String(b.concluido_em).localeCompare(a.concluido_em)).map(x=>`<tr><td><span class="tag green">${ic("check")}${x.concluido_em?dm(parse(x.concluido_em)):"—"}</span></td><td><div style="font-weight:700">${esc(partesDe(x))}</div><div class="meta">${esc(x.processo)}</div></td><td class="hide-m">${esc(x.providencia)}</td><td>${x.vencimento?dm(parse(x.vencimento)):"—"}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">Nenhum cumprido nos últimos 7 dias.</td></tr>`}
+ bindAll();
+}
+document.querySelectorAll("[data-sit]").forEach(b=>b.onclick=()=>{sit=b.dataset.sit;document.querySelectorAll("[data-sit]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderTabela()});
+
+// ======================= audiências =======================
+function renderAuds(){
+ const l=D.audiencias.filter(filtroQ).slice().sort((a,b)=>(a.data+(a.hora||"")).localeCompare(b.data+(b.hora||"")));
+ const fut=l.filter(a=>a.data>=iso(HOJE)),pas=l.filter(a=>a.data<iso(HOJE));
+ const card=a=>{const d=parse(a.data),n=du(d,foroDe(a)),ck=a.checklist||[],ok=ck.filter(c=>c.feito).length;
+  return `<div class="audcard" id="aud-${esc(a.id)}"><div class="ad"><span>${DOW[d.getDay()]}</span><b>${dm(d)}</b>${a.hora?`<em>${esc(a.hora)}</em>`:""}</div>
+   <div style="min-width:0"><span class="tag teal">${ic(a.link||/webex|virtual|online/i.test(a.local||"")?"video":"gavel")}${esc(a.tipo)}</span>
+    <div style="margin-top:6px"><button class="who linklike" style="font-size:17px" data-proc="${esc(a.processo)}">${esc(a.partes||a.processo)}</button></div>
+    <div class="meta">${esc(a.processo)}${a.local?" · "+esc(a.local):""}</div>
+    <div class="meta" style="margin-top:6px">${ic("bell")} ${a.data<iso(HOJE)?"Realizada":"Lembretes: véspera e 1 hora antes · "+relTxt(n)}${a.agenda_pendente?" · agenda pendente":""}</div>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${a.link?`<a class="btn sm" href="${esc(a.link)}" target="_blank" rel="noopener">${ic("video")}Entrar</a><button class="btn sm ghost" data-copy="${esc(a.link)}">${ic("copy")}Copiar link</button>`:""}<button class="btn sm ghost" data-editaud="${esc(a.id)}">Editar</button></div></div>
+   <div class="chk"><div style="font-weight:700;font-size:13.5px;margin-bottom:6px">Preparação · ${ok} de ${ck.length}</div><div class="prog" style="margin:0 0 10px"><i style="width:${ck.length?ok/ck.length*100:0}%"></i></div>
+    <ul class="check">${ck.map((c,i)=>`<li><label><input type="checkbox" ${c.feito?"checked":""} data-chk="${esc(a.id)}:${i}"><span class="${c.feito?"doneTxt":""}">${esc(c.item)}</span></label></li>`).join("")}</ul></div></div>`};
+ $("audList").innerHTML=(fut.map(card).join("")||`<div class="empty">Nenhuma audiência futura. Use “Nova audiência” para cadastrar.</div>`)+(pas.length?`<div class="dsec" style="padding:16px 20px 0">Realizadas</div>`+pas.reverse().slice(0,5).map(card).join(""):"");
+ document.querySelectorAll("[data-chk]").forEach(b=>b.onchange=async()=>{const[id,i]=b.dataset.chk.split(":");b.disabled=true;
+  try{await gravar(["audiencias"],s=>{const a=s.audiencias.find(x=>x.id===id);if(a&&a.checklist[+i])a.checklist[+i].feito=b.checked},"checklist de audiência");render()}catch(e){erro(e);b.checked=!b.checked;b.disabled=false}});
+ document.querySelectorAll("[data-editaud]").forEach(b=>b.onclick=()=>audForm(D.audiencias.find(a=>a.id===b.dataset.editaud)));
+}
+const CHECK_PADRAO={conc:["E-mail informado ao juízo para o link (se virtual)","Cliente avisado","Proposta de acordo definida com o cliente","Link testado na véspera"],
+ inst:["Testemunhas confirmadas","Cliente avisado e orientado","Documentos originais separados","Roteiro de perguntas"],
+ sessao:["Memoriais enviados ao gabinete","Cliente informado da sessão","Conferir o resultado"],outro:["Cliente avisado","Documentos separados"]};
+function audForm(a,procPre){
+ const novo=!a;a=a||{id:"aud-"+Date.now(),processo:procPre||"",partes:procPre?(achaPartes(procPre)||""):"",data:"",hora:"",tipo:"Audiência de conciliação",local:"",link:"",checklist:[]};
+ abrirModal(`<header><h2 id="m-title">${novo?"Nova audiência ou sessão":"Editar audiência"}</h2></header><div class="body">
+  <div class="f"><label for="a-proc">Processo</label><input id="a-proc" list="procList" value="${esc(a.processo)}"></div>
+  <div class="f"><label for="a-partes">Partes</label><input id="a-partes" value="${esc(a.partes)}" placeholder="Cliente x parte contrária"></div>
+  <div class="formrow"><div class="f"><label for="a-data">Data</label><input type="date" id="a-data" value="${esc(a.data)}"></div><div class="f"><label for="a-hora">Hora</label><input type="time" id="a-hora" value="${esc(a.hora)}"></div></div>
+  <div class="f"><label for="a-tipo">Tipo</label><select id="a-tipo">${["Audiência de conciliação","Audiência de instrução","Audiência de instrução e julgamento","Sessão de julgamento","Sessão de julgamento virtual","Outra"].map(t=>`<option ${t===a.tipo?"selected":""}>${t}</option>`).join("")}</select></div>
+  <div class="f"><label for="a-local">Local</label><input id="a-local" value="${esc(a.local)}" placeholder="Ex.: CEJUSC Coronel Fabriciano · Webex"></div>
+  <div class="f"><label for="a-link">Link da sala virtual <span class="hint">(opcional)</span></label><input id="a-link" type="url" value="${esc(a.link)}" placeholder="https://…"></div>
+  <div class="err" id="a-err"></div></div>
+  <footer>${novo?"":`<button class="btn ghost" id="a-del" style="margin-right:auto;color:var(--red)">Excluir</button>`}<button class="btn ghost" data-close>Cancelar</button><button class="btn primary" id="a-ok">Salvar</button></footer>`);
+ $("a-proc").oninput=()=>{const p=achaPartes($("a-proc").value);if(p&&!$("a-partes").value)$("a-partes").value=p};
+ $("a-ok").onclick=async()=>{const v={processo:$("a-proc").value.trim(),partes:$("a-partes").value.trim(),data:$("a-data").value,hora:$("a-hora").value,tipo:$("a-tipo").value,local:$("a-local").value.trim(),link:$("a-link").value.trim()};
+  if(!v.processo||!v.data){$("a-err").textContent="Informe ao menos o processo e a data.";return}
+  if(v.link&&!/^https:\/\//.test(v.link)){$("a-err").textContent="O link precisa começar com https://";return}
+  $("a-ok").classList.add("saving");
+  try{await gravar(["audiencias"],s=>{const ex=s.audiencias.find(x=>x.id===a.id);
+    const tipoK=/concilia/i.test(v.tipo)?"conc":/instru/i.test(v.tipo)?"inst":/sess/i.test(v.tipo)?"sessao":"outro";
+    if(ex){const mudouData=ex.data!==v.data||ex.hora!==v.hora;Object.assign(ex,v);if(mudouData)ex.agenda_pendente=true}
+    else s.audiencias.push({id:a.id,...v,checklist:CHECK_PADRAO[tipoK].map(item=>({item,feito:false})),eventos_agenda:[],origem:"painel",agenda_pendente:true})},(novo?"nova audiência ":"audiência atualizada ")+v.processo);
+   fecharModal();render();toast(novo?"Audiência salva · evento será criado na próxima análise":"Audiência atualizada",false)}catch(e){erro(e);$("a-ok").classList.remove("saving")}};
+ if(!novo)$("a-del").onclick=async()=>{if(!confirm("Excluir esta audiência do painel? O evento no Agenda, se existir, não é apagado."))return;
+  try{await gravar(["audiencias"],s=>{s.audiencias=s.audiencias.filter(x=>x.id!==a.id)},"audiência excluída "+a.processo);fecharModal();render();toast("Audiência excluída",false)}catch(e){erro(e)}};
+}
+$("novaAud").onclick=()=>audForm(null);
+
+// ======================= processos e ficha =======================
+function procsTodos(){const m=new Map();const put=(p,partes,orgao)=>{if(!p)return;const o=m.get(p)||{p,partes:"",orgao:""};if(partes&&!o.partes)o.partes=partes;if(orgao&&!o.orgao)o.orgao=orgao;m.set(p,o)};
+ [...D.prazos,...D.vencidos,...D.concluidos].forEach(x=>put(x.processo,x.cliente,(x.observacao||"").split(".")[0]));
+ D.audiencias.forEach(a=>put(a.processo,a.partes));D.acomp.forEach(a=>put(a.processo,a.partes));D.intim.forEach(i=>put(i.processo,i.partes,i.orgao));return m}
+function achaPartes(p){return procsTodos().get(p)?.partes||""}
+function itensDo(p){return{pr:D.prazos.filter(x=>x.processo===p).map(x=>enrich(x,"aberto")),ve:D.vencidos.filter(x=>x.processo===p).map(x=>enrich(x,"venc")),cu:D.concluidos.filter(x=>x.processo===p),au:D.audiencias.filter(x=>x.processo===p),ac:D.acomp.filter(x=>x.processo===p),it:D.intim.filter(x=>x.processo===p).sort((a,b)=>b.data.localeCompare(a.data))}}
+function renderProcs(){
+ const rows=[...procsTodos().values()].map(o=>{const i=itensDo(o.p);const datas=[...i.pr.map(x=>iso(x._m)),...i.au.filter(a=>a.data>=iso(HOJE)).map(a=>a.data),...i.ve.map(x=>x.vencimento)].sort();return{...o,i,prox:datas[0]}})
+  .filter(r=>filtroQ({processo:r.p,cliente:r.partes})).sort((a,b)=>(a.prox||"9").localeCompare(b.prox||"9"));
+ $("procBody").innerHTML=rows.map(r=>`<tr data-proc="${esc(r.p)}"><td><div style="font-weight:700">${esc(r.partes||"—")}</div><div class="meta">${esc(r.p)}</div></td><td class="hide-m meta">${esc(r.orgao)}</td><td>${r.prox?`<b>${dm(parse(r.prox))}</b>`:"—"}</td><td class="hide-m meta">${r.i.pr.length+r.i.ve.length} prazos · ${r.i.au.length} audiências · ${r.i.it.length} intimações</td></tr>`).join("")||`<tr><td colspan="4" class="empty">Nenhum processo.</td></tr>`;
+ $("procList").innerHTML=rows.map(r=>`<option value="${esc(r.p)}">${esc(r.partes)}</option>`).join("");
+}
+let fichaP=null,fichaTab="tudo",voltarPara="hoje";
+function openFicha(p){fichaP=p;fichaTab="tudo";const cur=document.querySelector(".screen.on")?.id;voltarPara=cur&&cur!=="processo"?cur:"processos";closeDet();go("processo")}
+function renderFicha(){const p=fichaP;if(!p)return go("processos");const i=itensDo(p),info=procsTodos().get(p)||{partes:"",orgao:""};
+ const ult=i.it[0];
+ $("f-title").textContent=info.partes||p;
+ $("f-facts").innerHTML=`<span><button class="copy" data-copy="${esc(p)}" style="padding:0">${esc(p)}${ic("copy")}</button></span>${ult?`<span><b>${esc(ult.orgao)}</b> · ${esc(ult.tribunal)}</span><span>${esc(ult.classe||"")}</span>${ult.link?`<span><a href="${esc(ult.link)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Consulta pública ↗</a></span>`:""}`:`<span>${esc(info.orgao)}</span>`}`;
+ const tabs=[["tudo","Linha do tempo",null],["prazos","Prazos",i.pr.length+i.ve.length+i.cu.length],["aud","Audiências",i.au.length],["int","Intimações",i.it.length]];
+ $("f-tabs").innerHTML=tabs.map(([k,l,n])=>`<button role="tab" aria-selected="${k===fichaTab}" data-tab="${k}">${l}${n!=null?`<span class="n">${n}</span>`:""}</button>`).join("");
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{fichaTab=b.dataset.tab;renderFicha()});
+ const abertos=[...i.ve,...i.pr];
+ const prazoCard=abertos.length?`<div class="card">${abertos.map(item).join("")}</div>`:`<div class="card empty">Nenhum prazo em aberto.</div>`;
+ const intLi=e=>`<li><span class="td">${dm(parse(e.data))}</span><span class="tdot"></span><div><div class="tt">${esc(e.tipo||"Intimação")}</div><div class="ts">${esc(e.resumo||"")}</div></div></li>`;
+ let main="";
+ if(fichaTab==="tudo"){
+  const ev=[...i.it.map(x=>({d:x.data,k:"int",t:x.tipo||"Intimação",s:x.resumo})),...i.pr.map(x=>({d:iso(x._m),k:"prazo",t:"Meta: "+x.providencia,s:"Fatal "+dm(x._f)})),...i.cu.map(x=>({d:x.concluido_em||x.vencimento,k:"ok",t:"Cumprido: "+x.providencia,s:""})),...i.au.map(a=>({d:a.data,k:"aud",t:a.tipo+(a.hora?" · "+a.hora:""),s:a.local})),...i.ac.map(a=>({d:a.data,k:"prazo",t:"Acompanhar: "+a.texto,s:a.origem}))].filter(e=>e.d).sort((a,b)=>b.d.localeCompare(a.d));
+  main=`<section class="sec"><h2 class="sechead">Prazos em aberto</h2>${prazoCard}</section><section class="sec"><h2 class="sechead">Linha do tempo</h2><div class="card">${ev.length?`<ol class="timeline">${ev.map(e=>`<li><span class="td">${dm(parse(e.d))}${e.d>iso(HOJE)?"<br><span style='font-weight:500'>futuro</span>":""}</span><span class="tdot ${e.k==="ok"?"ok":e.k==="aud"?"aud":""}"></span><div><div class="tt">${esc(e.t)}</div>${e.s?`<div class="ts">${esc(e.s)}</div>`:""}</div></li>`).join("")}</ol>`:`<div class="empty">Sem eventos registrados.</div>`}</div></section>`;
+ }else if(fichaTab==="prazos"){main=`<section class="sec"><h2 class="sechead">Em aberto</h2>${prazoCard}</section><section class="sec"><h2 class="sechead">Cumpridos (últimos 7 dias)</h2><div class="card">${i.cu.map(x=>`<div class="mini">${ic("check")} <b>${esc(x.providencia)}</b><div class="meta">Cumprido em ${x.concluido_em?dm(parse(x.concluido_em)):"—"} · fatal era ${x.vencimento?dm(parse(x.vencimento)):"—"}</div></div>`).join("")||`<div class="empty">Nenhum recente.</div>`}</div></section>`}
+ else if(fichaTab==="aud"){main=`<div class="card">${i.au.map(audMini).join("")||`<div class="empty">Nenhuma audiência ou sessão cadastrada.</div>`}</div>`}
+ else{main=`<div class="card">${i.it.length?`<ol class="timeline">${i.it.map(intLi).join("")}</ol>`:`<div class="empty">Nenhuma intimação registrada para este processo.</div>`}</div>`}
+ $("f-main").innerHTML=main;
+ $("f-side").innerHTML=`<div class="card"><h2>Audiências e sessões</h2>${i.au.map(audMini).join("")||`<div class="empty">Nenhuma cadastrada.</div>`}</div>
+  <div class="card"><h2>Acompanhamentos</h2>${i.ac.map(a=>`<div class="mini"><b>${dm(parse(a.data))}</b> · ${esc(a.texto)}</div>`).join("")||`<div class="empty">Nenhum. Ao marcar um prazo como cumprido, o sistema sugere o próximo passo.</div>`}</div>`;
+ $("f-novoPrazo").onclick=()=>novoPrazo(p);$("f-novaAud").onclick=()=>audForm(null,p);
+ bindAll();
+}
+$("f-back").onclick=()=>go(voltarPara);
+
+// ======================= detalhe =======================
+let lastFocus=null;
+function acha(key,kind){const l=kind==="venc"?D.vencidos:D.prazos;return l.find(x=>keyOf(x)===key)}
+function openDet(key,kind){const raw=acha(key,kind);if(!raw)return;lastFocus=document.activeElement;const x=enrich(raw,kind),isV=kind==="venc";
+ $("d-tag").innerHTML=fatalTag(x.nf);$("d-title").textContent=x.providencia;
+ $("d-sub").innerHTML=`<button class="linklike" style="font-weight:700;color:var(--text)" data-proc="${esc(x.processo)}">${esc(partesDe(x))} →</button>`;
+ const evs=(x.eventos_agenda||[]).map(e=>{const l=agendaLink(e.id);return`<div>${l?`<a href="${l}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">${esc(e.tipo)} · ${e.data?dm(parse(e.data)):""} ↗</a>`:esc(e.tipo)}</div>`}).join("");
+ $("d-body").innerHTML=`<dl class="kv">
+   ${isV?"":`<dt>Meta interna</dt><dd><b>${DOWL[x._m.getDay()]}, ${dm(x._m)}</b>${x.nm<0?` <span class="tag red">passou</span>`:` <span class="meta" style="display:inline">· ${relTxt(x.nm)}</span>`}${raw.meta?` <span class="meta" style="display:inline">(personalizada)</span>`:""}<div><button class="linklike" id="d-meta" style="color:var(--accent);font-size:13.5px;font-weight:600">Alterar meta</button></div></dd>`}
+   <dt>Vencimento fatal</dt><dd><b>${DOWL[x._f.getDay()]}, ${dmy(x._f)}</b><div class="meta">${isV?`venceu há ${diasDesde(x._f)} dias — confira se foi cumprido`:relTxt(x.nf)}</div></dd>
+   <dt>Processo</dt><dd><button class="copy" data-copy="${esc(x.processo)}" style="padding:0">${esc(x.processo)}${ic("copy")}</button></dd>
+   <dt>Foro</dt><dd>${esc(x._foro)}</dd>
+   <dt>Agenda</dt><dd>${evs||(x.agenda_pendente?"Será criado na próxima análise":"—")}</dd>
+  </dl>
+  ${x.base_contagem?`<div class="dsec">Como o prazo foi contado</div><p class="pre">${esc(x.base_contagem)}</p>`:""}
+  ${x.observacao?`<div class="dsec">Observação</div><p class="pre">${esc(x.observacao)}</p>`:""}
+  <div class="note">${ic("info")}<span>Cálculo de apoio. Confirme no sistema do tribunal.</span></div>`;
+ $("d-foot").innerHTML=`<button class="btn success" id="d-done">${ic("check")}Marcar como cumprido</button><button class="btn" data-proc="${esc(x.processo)}">Ficha do processo</button>`;
+ $("d-done").onclick=()=>pedirCumprir(key,kind);
+ if(!isV)$("d-meta").onclick=()=>alterarMeta(raw,x);
+ document.body.classList.add("det-open");bindAll();setTimeout(()=>$("d-close").focus(),50)}
+function closeDet(){if(!document.body.classList.contains("det-open"))return;document.body.classList.remove("det-open");lastFocus?.focus?.()}
+$("d-close").onclick=closeDet;$("scrim").onclick=closeDet;
+function alterarMeta(raw,x){
+ abrirModal(`<header><h2 id="m-title">Alterar meta interna</h2><div class="meta">${esc(raw.providencia)} · fatal ${dmy(x._f)}</div></header><div class="body">
+  <div class="f"><label for="mm">Nova meta</label><input type="date" id="mm" value="${iso(x._m)}" max="${raw.vencimento}"></div>
+  <label class="toggle"><input type="checkbox" id="mm-padrao"><span>Voltar ao padrão (${D.config.meta_dias_uteis} dias úteis antes do fatal)</span></label><div class="err" id="mm-err"></div></div>
+  <footer><button class="btn ghost" data-close>Cancelar</button><button class="btn primary" id="mm-ok">Salvar</button></footer>`);
+ $("mm-ok").onclick=async()=>{const v=$("mm").value,padrao=$("mm-padrao").checked;if(!padrao&&(!v||v>raw.vencimento)){$("mm-err").textContent="A meta não pode ser depois do fatal.";return}
+  try{await gravar(["prazos"],s=>{const it=s.prazos.find(y=>keyOf(y)===keyOf(raw));if(!it)throw new Error("Prazo não encontrado — atualize a página.");if(padrao)delete it.meta;else it.meta=v;it.agenda_pendente=true},"meta alterada "+raw.processo);
+   fecharModal();closeDet();render();toast("Meta atualizada · o evento será ajustado na próxima análise",false)}catch(e){erro(e)}};
+}
+
+// ======================= cumprir + próximo passo =======================
+let last=null,tt;
+function pedirCumprir(key,kind){const x=acha(key,kind);if(!x)return;const tipo=tipoDe(x.providencia),ops=PROXIMOS[tipo];const foro=foroDe(x);
+ abrirModal(`<header><h2 id="m-title">Marcar como cumprido</h2><div class="meta" style="margin-top:4px"><b style="color:var(--text)">${esc(x.providencia)}</b> · ${esc(partesDe(x))}</div></header>
+  <div class="body"><div class="f"><label for="m-data">Data do cumprimento</label><input type="date" id="m-data" value="${iso(HOJE)}" max="${iso(HOJE)}" style="max-width:200px"></div>
+  <div class="f" style="margin-bottom:6px"><label>E depois? <span class="hint">O que acompanhar neste processo</span></label></div>
+  ${ops.map((o,i)=>`<label class="nextopt"><input type="checkbox" ${i===0?"checked":""} data-op="${i}"><span><b>${esc(o[0])}</b><div class="s">lembrete em ${o[1]} dias úteis → ${dm(somaUteis(HOJE,o[1],foro))}</div></span></label>`).join("")}
+  <label class="nextopt"><input type="checkbox" data-op="none"><span><b>Nada por agora</b><div class="s">O processo fica sem acompanhamento até a próxima intimação.</div></span></label></div>
+  <footer><button class="btn ghost" data-close>Cancelar</button><button class="btn success" id="m-ok">${ic("check")}Confirmar cumprimento</button></footer>`);
+ const none=document.querySelector('[data-op="none"]');none.onchange=()=>{if(none.checked)document.querySelectorAll('[data-op]:not([data-op="none"])').forEach(c=>c.checked=false)};
+ document.querySelectorAll('[data-op]:not([data-op="none"])').forEach(c=>c.onchange=()=>{if(c.checked)none.checked=false});
+ $("m-ok").onclick=async()=>{const data=$("m-data").value||iso(HOJE);
+  const novos=[...document.querySelectorAll('[data-op]:checked')].filter(c=>c.dataset.op!=="none").map((c,j)=>{const o=ops[+c.dataset.op];return{id:"ac-"+Date.now()+"-"+j,processo:x.processo,partes:partesDe(x),texto:o[0],data:iso(somaUteis(HOJE,o[1],foro)),origem:`após “${x.providencia}” (cumprido ${dm(parse(data))})`,criado_em:iso(HOJE)}});
+  const srcK=kind==="venc"?"vencidos":"prazos";$("m-ok").classList.add("saving");
+  try{await gravar([srcK,"concluidos","acomp"],s=>{const i=s[srcK].findIndex(y=>keyOf(y)===key);if(i<0)throw new Error("Este prazo já não está na lista — atualize a página.");
+    const it=s[srcK].splice(i,1)[0];delete it.vencido_em;s.concluidos.push({...it,concluido_em:data,baixa:"painel",agenda_pendente:true});s.acomp.push(...novos)},"cumprido "+x.processo+" — "+x.providencia);
+   last={key,srcK,ids:novos.map(n=>n.id)};fecharModal();closeDet();render();
+   toast(`Cumprido: ${x.providencia}${novos.length?` · ${novos.length} acompanhamento${novos.length>1?"s":""} criado${novos.length>1?"s":""}`:""}`,true)}
+  catch(e){erro(e);$("m-ok").classList.remove("saving")}};
+}
+$("undo").onclick=async()=>{if(!last)return;const L=last;last=null;$("toast").classList.remove("show");
+ try{await gravar([L.srcK,"concluidos","acomp"],s=>{const i=s.concluidos.findIndex(y=>keyOf(y)===L.key&&y.baixa==="painel");if(i<0)return;const it=s.concluidos.splice(i,1)[0];delete it.concluido_em;delete it.baixa;delete it.agenda_pendente;s[L.srcK].push(it);s.acomp=s.acomp.filter(a=>!L.ids.includes(a.id))},"desfeito");render();toast("Desfeito",false)}catch(e){erro(e)}};
+
+// ======================= novo prazo =======================
+const PRESETS=[["Embargos de declaração",5],["Apelação",15],["Agravo de instrumento",15],["Recurso inominado",10],["Contrarrazões",15],["Manifestação",15],["Réplica",15]];
+function novoPrazo(proc){go("novo");prepNovo(proc)}
+function prepNovo(proc){$("formNovo").reset();$("n-proc").value=proc||"";$("n-partes").value=proc?achaPartes(proc):"";$("n-disp").value=iso(HOJE);$("n-dias").value=15;$("n-meta").value=String(D.config.meta_dias_uteis);$("n-prov").value="";
+ const fs=new Set([...Object.keys(D.calendario||{}),...Object.values(FOROS_NUM)]);$("n-foro").innerHTML=[...fs].map(f=>`<option>${esc(f)}</option>`).join("");
+ if(proc)$("n-foro").value=foroDe({processo:proc});procInfo();renderPresets();calc()}
+function procInfo(){const p=$("n-proc").value.trim();const part=achaPartes(p);
+ $("n-procInfo").innerHTML=part?`<span class="ok">${ic("check")}Processo já acompanhado: ${esc(part)}</span>`:p?"Processo novo no painel.":"";
+ if(part&&!$("n-partes").value)$("n-partes").value=part;
+ for(const[suf,f]of Object.entries(FOROS_NUM))if(p.endsWith(suf)){$("n-foro").value=f}
+ calc()}
+function renderPresets(){$("presets").innerHTML=PRESETS.map(([l,n])=>`<button type="button" class="preset" aria-pressed="${$("n-prov").value===l}" data-p="${l}">${l} · ${n}d</button>`).join("");
+ document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{$("n-prov").value=b.dataset.p;$("n-dias").value=PRESETS.find(p=>p[0]===b.dataset.p)[1];renderPresets();calc()})}
+let calcRes=null;
+function calc(){const v=$("n-disp").value,n=+$("n-dias").value,k=+$("n-meta").value,foro=$("n-foro").value;calcRes=null;if(!v||!n||!foro)return;cacheReset();
+ const disp=parse(v),c=contagem(disp,n,foro),m=voltaUteis(c.fim,k,foro);calcRes={disp,c,m,foro,n,k};
+ $("r-meta").textContent=`${DOWL[m.getDay()]}, ${dmy(m)}`;$("r-venc").textContent=`${DOWL[c.fim.getDay()]}, ${dmy(c.fim)}`;$("r-rel").innerHTML=fatalTag(du(c.fim,foro));
+ const cob=cobertoAte(foro);
+ $("r-warn").innerHTML=!cob||iso(c.fim)>cob?`<div class="callout" style="margin:14px 20px 0">${ic("alert")}<div>O calendário de <b>${esc(foro)}</b> foi verificado só até <b>${cob?dmy(parse(cob)):"—"}</b>. Feriados locais e suspensões depois disso não estão considerados; a análise da manhã vai conferir.</div></div>`:"";
+ const exc=c.exc.length?[...new Set(c.exc.map(d=>semExp(d,foro)))].slice(0,4).join(" · "):"nenhum";
+ $("r-steps").innerHTML=`<li><span class="dot"></span><span>Disponibilização</span><b>${dm(disp)} ${DOW[disp.getDay()]}</b></li>
+  <li><span class="dot"></span><span>Publicação<div class="sub">Lei 11.419/06, art. 4º, §3º</div></span><b>${dm(c.pub)} ${DOW[c.pub.getDay()]}</b></li>
+  <li><span class="dot"></span><span>Início<div class="sub">CPC, art. 224, §3º</div></span><b>${dm(c.ini)} ${DOW[c.ini.getDay()]}</b></li>
+  <li><span class="dot x"></span><span>Dias não contados<div class="sub">${esc(exc)}</div></span><b>${c.exc.length}</b></li>
+  <li><span class="dot" style="background:none;border:2px dashed var(--accent)"></span><span>Meta interna</span><b>${dm(m)} ${DOW[m.getDay()]}</b></li>
+  <li><span class="dot end"></span><span>Vencimento fatal<div class="sub">${n}º dia útil (CPC, art. 219)</div></span><b>${dm(c.fim)} ${DOW[c.fim.getDay()]}</b></li>`}
+["n-disp","n-dias","n-meta","n-foro"].forEach(i=>$(i).addEventListener("input",calc));$("n-proc").addEventListener("change",procInfo);$("n-prov").addEventListener("input",renderPresets);
+$("save").onclick=async()=>{const p=$("n-proc").value.trim(),partes=$("n-partes").value.trim(),prov=$("n-prov").value.trim();
+ if(!/^\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}$/.test(p))return toast("Número do processo no formato 0000000-00.0000.0.00.0000",false);
+ if(!partes||!prov||!calcRes)return toast("Preencha partes, providência e datas",false);
+ const r=calcRes,obs=$("n-obs").value.trim();
+ const novo={id:"painel-"+Date.now(),processo:p,cliente:partes,providencia:prov,vencimento:iso(r.c.fim),
+  base_contagem:`Cadastrado no painel em ${dmy(HOJE)}. Disponib. ${dm(r.disp)}; publ. ${dm(r.c.pub)}; início ${dm(r.c.ini)}; ${r.n} dias úteis${r.c.exc.length?`; excluídos ${r.c.exc.length} dia(s) sem expediente/suspensão`:""} → ${dmy(r.c.fim)}.`,
+  observacao:obs,foro:r.foro,origem:"painel",agenda_pendente:true,eventos_agenda:[]};
+ if(r.k!==+D.config.meta_dias_uteis)novo.meta=iso(r.m);
+ $("save").classList.add("saving");
+ try{await gravar(["prazos"],s=>{s.prazos.push(novo)},"novo prazo "+p+" — "+prov);go("hoje");render();toast("Prazo salvo · eventos no Agenda na próxima análise",false)}catch(e){erro(e)}finally{$("save").classList.remove("saving")}};
+
+// ======================= calendário =======================
+let view="mes",calRef=new Date(HOJE.getFullYear(),HOJE.getMonth(),1);
+function renderCal(){cacheReset();
+ const foros=["Todos os foros",...new Set([...Object.keys(D.calendario||{}),...Object.values(FOROS_NUM)])];const fsel=$("calForo").value||"Todos os foros";
+ $("calForo").innerHTML=foros.map(f=>`<option ${f===fsel?"selected":""}>${esc(f)}</option>`).join("");
+ const foroCal=fsel==="Todos os foros"?"TJMG – Coronel Fabriciano":fsel;
+ const okF=x=>fsel==="Todos os foros"||foroDe(x)===fsel;
+ const all=D.prazos.map(x=>enrich(x,"aberto")).filter(okF).filter(filtroQ);const auds=D.audiencias.filter(okF).filter(filtroQ);
+ $("calTitle").textContent=`${MESL[calRef.getMonth()][0].toUpperCase()+MESL[calRef.getMonth()].slice(1)} de ${calRef.getFullYear()}`;
+ const start=add(calRef,-calRef.getDay());let h=DOW.map(d=>`<div class="dow" role="columnheader">${d}</div>`).join("");let recLabel=false;
+ for(let i=0;i<42;i++){const d=add(start,i),k=iso(d),s=semExp(d,foroCal),out=d.getMonth()!==calRef.getMonth();
+  const fat=all.filter(x=>x.vencimento===k),met=all.filter(x=>iso(x._m)===k&&x.vencimento!==k),au=auds.filter(a=>a.data===k);
+  let lab="";if(s&&!fds(d)){if(/Recesso/.test(s)){if(!recLabel){lab="Recesso: prazos suspensos até 20/01";recLabel=true}}else lab=s}
+  const evs=[...au.map(a=>`<span class="ev teal" data-aud="${esc(a.id)}">${a.hora?esc(a.hora)+" ":""}${esc(clienteDe(a))}</span>`),...met.map(x=>`<span class="ev meta" data-key="${esc(keyOf(x))}" data-kind="aberto">Meta · ${esc(clienteDe(x))}</span>`),...fat.map(x=>`<span class="ev ${COR(x.nf)}" data-key="${esc(keyOf(x))}" data-kind="aberto">Fatal · ${esc(clienteDe(x))}</span>`)];
+  h+=`<div class="c ${out?"out":""} ${fds(d)?"we":""} ${s&&!fds(d)?"hol":""} ${k===iso(HOJE)?"today":""}" role="gridcell"><span class="n">${d.getDate()}</span>${lab?`<span class="hl">${esc(lab)}</span>`:""}${evs.slice(0,4).join("")}${evs.length>4?`<span class="meta">+${evs.length-4}</span>`:""}</div>`}
+ $("calMonth").innerHTML=h;
+ const linhas=[...all.map(x=>({d:iso(x._m),k:"meta",x})),...all.map(x=>({d:x.vencimento,k:"fatal",x})),...auds.map(a=>({d:a.data,k:"aud",a}))].filter(l=>l.d>=iso(HOJE)).sort((a,b)=>a.d.localeCompare(b.d)||a.k.localeCompare(b.k));
+ const dias=[...new Set(linhas.map(l=>l.d))];let a="",band=false;
+ for(const k of dias){const d=parse(k);if(!band&&recesso(d)===false&&d.getMonth()===0&&d.getDate()>20&&dias[0]<k){a+=`<p class="band">20/12 a 20/01 · recesso forense, prazos suspensos (art. 220 CPC)</p>`;band=true}
+  a+=`<div class="day"><div class="dh">${dm(d)}<span class="wk">${DOWL[d.getDay()]}</span></div>${linhas.filter(l=>l.d===k).map(l=>l.k==="aud"?
+   `<div class="item" data-aud="${esc(l.a.id)}" role="button" tabindex="0" style="grid-template-columns:4px minmax(0,1fr);padding:8px 8px 8px 0;border:0"><span class="bar" style="background:var(--teal)"></span><div style="min-width:0"><div class="who">${esc(l.a.partes||l.a.processo)}</div><div class="what">${esc(l.a.tipo)}${l.a.hora?" · "+esc(l.a.hora):""}</div></div></div>`:
+   `<div class="item ${l.k==="fatal"&&COR(l.x.nf)!=="blue"?COR(l.x.nf):""}" data-key="${esc(keyOf(l.x))}" data-kind="aberto" role="button" tabindex="0" style="grid-template-columns:4px minmax(0,1fr);padding:8px 8px 8px 0;border:0"><span class="bar" ${l.k==="meta"?'style="background:none;border-left:3px dashed var(--accent)"':""}></span><div style="min-width:0"><div class="who">${esc(partesDe(l.x))}</div><div class="what">${l.k==="meta"?"Meta: ":"Fatal: "}${esc(l.x.providencia)}</div></div></div>`).join("")}</div>`}
+ $("calAgenda").innerHTML=a||`<div class="empty">Nada nos próximos dias.</div>`;
+ $("calAgendaWrap").className=view==="agenda"?"":"auto";$("calMonth").style.display=view==="agenda"?"none":"";
+ document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));bindAll();
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;renderCal()});
+$("calPrev").onclick=()=>{calRef=new Date(calRef.getFullYear(),calRef.getMonth()-1,1);renderCal()};
+$("calNext").onclick=()=>{calRef=new Date(calRef.getFullYear(),calRef.getMonth()+1,1);renderCal()};
+$("calToday").onclick=()=>{calRef=new Date(HOJE.getFullYear(),HOJE.getMonth(),1);renderCal()};
+$("calForo").onchange=renderCal;
+
+// ======================= modal, toast, erros =======================
+function abrirModal(html){$("dialog").innerHTML=html;$("modal").classList.add("on");$("dialog").querySelectorAll("[data-close]").forEach(b=>b.onclick=fecharModal);setTimeout(()=>$("dialog").querySelector("input,select,button.primary,button.success")?.focus(),30)}
+function fecharModal(){$("modal").classList.remove("on")}
+$("modal").onclick=e=>{if(e.target.id==="modal")fecharModal()};
+function toast(m,undo){$("toast-msg").textContent=m;$("undo").style.display=undo?"":"none";$("toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("show"),undo?8000:4000)}
+function erro(e){console.error(e);const m=e.status===401?"Chave de acesso inválida ou expirada.":e.status===403?"A chave não tem permissão de escrita neste repositório.":e.status===404?"Repositório ou arquivo não encontrado.":e.message||"Erro inesperado";toast("Não foi possível salvar: "+m,false)}
+
+// ======================= navegação =======================
+function bindAll(){
+ document.querySelectorAll("[data-key]").forEach(e=>{e.onclick=ev=>{if(ev.target.closest("[data-done],[data-copy],[data-proc]"))return;ev.stopPropagation();openDet(e.dataset.key,e.dataset.kind)};e.onkeydown=ev=>{if(ev.key==="Enter"&&ev.target===e)openDet(e.dataset.key,e.dataset.kind)}});
+ document.querySelectorAll("[data-done]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();pedirCumprir(b.dataset.done,b.dataset.kind)});
+ document.querySelectorAll("[data-fdone]").forEach(b=>b.onclick=async ev=>{ev.stopPropagation();const id=b.dataset.fdone;b.classList.add("saving");
+  try{await gravar(["acomp"],s=>{s.acomp=s.acomp.filter(a=>a.id!==id)},"acompanhamento concluído");render();toast("Acompanhamento concluído",false)}catch(e){erro(e);b.classList.remove("saving")}});
+ document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();try{navigator.clipboard.writeText(b.dataset.copy)}catch(e){}toast("Copiado",false)});
+ document.querySelectorAll("[data-proc]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();openFicha(b.dataset.proc)});
+ document.querySelectorAll("[data-aud]").forEach(b=>b.onclick=ev=>{if(ev.target.closest("[data-proc]"))return;ev.stopPropagation();closeDet();fecharModal();go("audiencias");setTimeout(()=>document.getElementById("aud-"+b.dataset.aud)?.scrollIntoView({block:"center"}),30)});
+ document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;render()});
+}
+function go(s){if(!D)return;$("loading").hidden=true;
+ document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("on",x.id===s));
+ const navKey=s==="processo"?"processos":s;
+ document.querySelectorAll(".navb,.mobnav button").forEach(b=>{if(b.dataset.s===navKey)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ if(s==="calendario")renderCal();if(s==="processo")renderFicha();if(s==="novo"&&!$("n-disp").value)prepNovo();
+ window.scrollTo(0,0);const h="#/"+s;if(location.hash!==h)history.replaceState(null,"",h)}
+document.querySelectorAll(".navb,.mobnav button,[data-s]").forEach(b=>b.onclick=()=>go(b.dataset.s));
+document.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>novoPrazo());
+$("margem").onchange=async e=>{const v=+e.target.value;try{await gravar(["config"],s=>{s.config.meta_dias_uteis=v},"meta interna padrão = "+v+" dia(s) útil(eis)");render();toast("Meta interna padrão atualizada",false)}catch(err){erro(err);e.target.value=String(D.config.meta_dias_uteis)}};
+$("theme").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("ih_tema",r.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem("ih_tema");if(t)document.documentElement.dataset.theme=t}catch(e){}
+let qT;$("q").oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>{render();const s=document.querySelector(".screen.on")?.id;if(s==="calendario")renderCal();if(s==="processo")renderFicha()},150)};
+$("reload").onclick=()=>iniciar(true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){fecharModal();closeDet()}if(e.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){e.preventDefault();$("q").focus()}});
+const rota=()=>location.hash.replace(/^#\/?/,"")||"hoje";
+window.addEventListener("hashchange",()=>go(rota()));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&Date.now()-carregadoEm>5*60e3)iniciar(true)});
+
+// ======================= início =======================
+async function iniciar(recarregar){
+ if(!TOKEN){$("login").hidden=false;$("app").hidden=true;return}
+ $("login").hidden=true;$("app").hidden=false;$("mobnav").hidden=false;$("fab").hidden=false;
+ if(!recarregar){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));$("loading").hidden=false}
+ try{await carregar();render();go(recarregar?(document.querySelector(".screen.on")?.id||rota()):rota());if(recarregar)toast("Dados atualizados",false)}
+ catch(e){if(e.status===401||e.status===403||e.status===404){store.del("ih_token");TOKEN=null;$("loginErr").textContent=e.status===401?"Chave inválida ou expirada.":"A chave não tem acesso ao repositório djen-monitor.";$("login").hidden=false;$("app").hidden=true;$("mobnav").hidden=true;$("fab").hidden=true}
+  else{$("loading").innerHTML=`<svg class="mark" aria-hidden="true"><use href="#logo-ih"/></svg><b>Não foi possível carregar.</b><span>${esc(e.message)}</span><button class="btn" onclick="iniciar()">Tentar de novo</button>`}}
+}
+$("loginForm").onsubmit=async e=>{e.preventDefault();const t=$("tok").value.trim();if(!t)return;$("loginErr").textContent="";TOKEN=t;
+ try{const r=await gh(repoPath(""));if(!r.permissions?.push){$("loginErr").textContent="A chave funciona, mas só para leitura. Dê permissão Contents: Read and write.";}
+  store.set("ih_token",t,$("lembrar").checked);$("tok").value="";iniciar()}
+ catch(err){TOKEN=null;$("loginErr").textContent=err.status===401?"Chave inválida.":err.status===404?"A chave não dá acesso ao repositório djen-monitor.":"Não foi possível validar a chave ("+err.message+")."}};
+iniciar();
+</script>
+</body>
+</html>
